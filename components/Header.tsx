@@ -9,7 +9,8 @@ import type { Dict } from '@/lib/content/site'
 const NAV = ['work', 'services', 'about', 'dev', 'faq', 'contact'] as const
 
 export default function Header({ lang, nav }: { lang: Lang; nav: Dict['nav'] }) {
-  const path = usePathname() || '/'
+  // prerendering sees the rewritten /en/... address; left in, the language links and aria-current ship broken
+  const path = (usePathname() || '/').replace(/^\/en(?=\/|$)/, '') || '/'
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
