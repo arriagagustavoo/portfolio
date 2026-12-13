@@ -26,6 +26,7 @@ Payments: half at signing, half at delivery. Two rounds of revisions. The client
 
 - [Home](https://arriagagustavoo.com/): what he does, the free estimate, featured work, packages, why work with him
 - [Work](https://arriagagustavoo.com/work): projects with case studies
+- [Alfonso Vázquez Guzmán case study](https://arriagagustavoo.com/work/vazquez): client work, an author website for a Houston poet and educator; live at https://alfonsovazquezguzmanescritoryconsultor.com
 - [Client Portal case study](https://arriagagustavoo.com/work/client-portal): his own client software (Next.js, TypeScript, Supabase)
 - [Bracketed case study](https://arriagagustavoo.com/work/bracketed): his proposal, contract and invoice templates
 - [QueueSmart case study](https://arriagagustavoo.com/work/queuesmart): a team coursework app; he built the admin side

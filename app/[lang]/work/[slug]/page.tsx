@@ -3,7 +3,7 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Chevron, Chips } from '@/components/bits'
-import { Gallery } from '@/components/Work'
+import { Clip, Gallery } from '@/components/Work'
 import { getDict } from '@/lib/content/site'
 import { href, locales, SITE, type Lang } from '@/lib/i18n'
 import { lead, projects } from '@/lib/data'
@@ -12,10 +12,11 @@ import { crumbs, JsonLd, pageMeta } from '@/lib/seo'
 type P = { params: Promise<{ lang: Lang; slug: string }> }
 type Section = { heading: string; body: string; points?: string[] }
 type Item = { meta: { title: string; description: string }; summary: string[]; sections: Section[]; linked?: { heading: string; body: string; labels: string[] } }
-const LINKED: Record<string, number[]> = { clientportal: [35, 36], queuesmart: [8, 9], documents: [2, 4, 6], fadeaway: [0, 1] }
+const LINKED: Record<string, number[]> = { clientportal: [35, 36], queuesmart: [8, 9], documents: [2, 4, 6], fadeaway: [0, 1], vazquez: [5, 6] }
 // the portal leads with its best five: admin dashboard, client dashboard, proposal editor, client progress, sites
 const FIRST: Record<string, number[]> = { clientportal: [0, 29, 14, 30, 24] }
 const PULL: Record<string, Record<Lang, [string, string]>> = {
+  vazquez: { en: ['Read it in silence, ', 'or hear it in his voice.'], es: ['Léelo en silencio ', 'o escúchalo en su voz.'] },
   clientportal: { en: ["Type a price, a date or the client's details once, and it fills in ", 'everywhere.'], es: ['Escribe un precio, una fecha o los datos del cliente una vez, y se llena en ', 'todos lados.'] },
   documents: { en: ['Fill the brackets. ', 'Skip the paperwork.'], es: ['Llena los corchetes. ', 'Olvídate del papeleo.'] },
   queuesmart: { en: ['A smarter way to ', 'wait in line.'], es: ['Una forma más inteligente de ', 'hacer fila.'] },
@@ -44,7 +45,7 @@ export default async function Case({ params }: P) {
   const order = [...top, ...p.shots.map((_, i) => i).filter(i => !top.includes(i))]
   const linked = LINKED[p.key].map(i => p.shots[i])
   const roleText = p.key === 'queuesmart' ? (lang === 'es' ? 'El lado de administración, en un equipo de cuatro' : 'The admin side, in a team of four') : (lang === 'es' ? 'Diseño y código, yo solo' : 'Design and code, solo')
-  const typeText = { clientportal: lang === 'es' ? 'Mi propio software, de uso diario' : 'My own software, used every day', documents: lang === 'es' ? 'Documentos para mi negocio' : 'Documents for my business', queuesmart: lang === 'es' ? 'Proyecto de curso, UH' : 'Coursework, UH', fadeaway: lang === 'es' ? 'Ejemplo del paquete Starter' : 'Example site, Starter package' }[p.key]
+  const typeText = { clientportal: lang === 'es' ? 'Mi propio software, de uso diario' : 'My own software, used every day', documents: lang === 'es' ? 'Documentos para mi negocio' : 'Documents for my business', queuesmart: lang === 'es' ? 'Proyecto de curso, UH' : 'Coursework, UH', fadeaway: lang === 'es' ? 'Ejemplo del paquete Starter' : 'Example site, Starter package', vazquez: lang === 'es' ? 'Trabajo de cliente, sitio de autor' : 'Client work, author website' }[p.key]
   const [first, ...rest] = it.sections
   return (
     <>
@@ -65,9 +66,9 @@ export default async function Case({ params }: P) {
             <Chips names={p.skills} />
             {/* the demo is the one green button when there is one; messaging and the estimate step back to text links */}
             <div className="cs-cta">
-              {p.live && <a className="btn" href={p.live} target="_blank" rel="noopener" data-ev="Live demo opened" data-ev-project={p.slug}>{lang === 'es' ? 'Ve el demo en vivo' : 'Check out the live demo'}<Chevron className="chv" /></a>}
+              {p.live && <a className="btn" href={p.live} target="_blank" rel="noopener" data-ev="Live demo opened" data-ev-project={p.slug}>{p.client ? (lang === 'es' ? 'Visita el sitio' : 'Visit the site') : lang === 'es' ? 'Ve el demo en vivo' : 'Check out the live demo'}<Chevron className="chv" /></a>}
               {!p.live && !p.example && <Link className="btn" href={href(lang, '/contact')}>{c.ctaBtn}</Link>}
-              {p.example && <Link className="btn ghost" href={href(lang, '/') + '#estimate'} data-ev="Estimate link clicked" data-ev-from="case study">{t.nav.estimate}</Link>}
+              {(p.example || p.client) && <Link className="btn ghost" href={href(lang, '/') + '#estimate'} data-ev="Estimate link clicked" data-ev-from="case study">{t.nav.estimate}</Link>}
             </div>
           </div>
           <div>
@@ -78,6 +79,7 @@ export default async function Case({ params }: P) {
       </section>
 
       <section className="wrap sec" style={{ paddingTop: 0 }}>
+        {p.clip && <Clip src={p.clip} poster={p.shots[lead[p.key]].src} url={p.url} label={alts[lead[p.key]]} caption={lang === 'es' ? 'Lo primero que ve un visitante' : 'The first thing a visitor sees'} words={lang === 'es' ? { play: 'Reproducir', pause: 'Pausar' } : { play: 'Play', pause: 'Pause' }} />}
         {it.summary[1] && <div className="chap" data-reveal><h2>{lang === 'es' ? 'En resumen' : 'The short version'}</h2><div><p>{it.summary[1]}</p></div></div>}
         <div className="chap" data-reveal><h2>{first.heading}</h2><div><p>{first.body}</p>{first.points && <ul className="chk">{first.points.map(x => <li key={x}>{x}</li>)}</ul>}</div></div>
         {it.linked && (

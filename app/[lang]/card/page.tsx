@@ -19,9 +19,9 @@ export default async function Card({ params }: P) {
   const t = getDict(lang), c = t.contactCard, es = lang === 'es'
   // the four projects in the swipe, each with a few words on what it is
   const what = es
-    ? ['Sitio de barbería (ejemplo)', 'Propuestas, facturas y avances', 'Los documentos que envío a clientes', 'App de filas, el admin es mío']
-    : ['Barbershop website (example)', 'Proposals, invoices and progress', 'The documents I send clients', 'Waiting line app, I built the admin']
-  const work = ['fadeaway', 'client-portal', 'bracketed', 'queuesmart'].map((slug, k) => {
+    ? ['Sitio de barbería (ejemplo)', 'Sitio de autor, mi primer cliente', 'Propuestas, facturas y avances', 'Los documentos que envío a clientes']
+    : ['Barbershop website (example)', 'Author website, my first client', 'Proposals, invoices and progress', 'The documents I send clients']
+  const work = ['fadeaway', 'vazquez', 'client-portal', 'bracketed'].map((slug, k) => {
     const p = projects.find(x => x.slug === slug)!
     return { title: p.title, what: what[k], src: p.shots[lead[p.key]].src, href: href(lang, '/work/' + slug) }
   })

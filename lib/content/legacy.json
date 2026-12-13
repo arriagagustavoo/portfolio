@@ -190,6 +190,23 @@
      "Questions customers ask, one opened",
      "Contact form, with the phone number up front"
     ]
+   },
+   "vazquez": {
+    "pitch": "A site for a Houston poet and educator. It opens like his book. My first client.",
+    "description": "Client work: an author website.",
+    "alts": [
+     "The home page opens like a book",
+     "His new book, and where he's presenting it",
+     "The book page: what it's about and how to get it",
+     "Readers reviewing the book on video",
+     "His writing in one place",
+     "Read the poem a stanza at a time, or watch him read it",
+     "Every text ends with a question you can answer",
+     "His songs play right on the page",
+     "His story, place by place",
+     "Getting in touch is writing him a letter",
+     "One switch for English"
+    ]
    }
   },
   "caseStudy": {
@@ -393,6 +410,55 @@
       {
        "heading": "How it's built",
        "body": "Next.js and TypeScript, plain CSS, GSAP for the Tidy up move and Lenis for the smooth scroll. One static page, so it loads fast. It's hidden from Google on purpose, since the shop isn't real. Photos are free Unsplash photos."
+      }
+     ]
+    },
+    "vazquez": {
+     "meta": {
+      "title": "Alfonso Vázquez Guzmán | Author website | Gustavo Arriaga",
+      "description": "An author website for a Houston poet and educator: a home page that opens like a book, his poems, music and a letter to write him."
+     },
+     "summary": [
+      "Alfonso was my teacher in school. He saw what I was posting, reached out, and became my first client. He's a poet and educator in Houston with a new book out, Agarrando aire.",
+      "His writing lived on a Google Site, one long page of text after another. He wanted people to get to know him as a writer, read his work, know where he's presenting and buy his book. So I designed and built him a site that feels like opening one."
+     ],
+     "linked": {
+      "heading": "Every text ends with a question",
+      "body": "A poem shows one stanza at a time, with his reading video beside it and a button for the whole thing. At the end there's a question. Readers can answer it, and nothing shows up until he approves it from his email.",
+      "labels": [
+       "The poem reader",
+       "The question after it"
+      ]
+     },
+     "sections": [
+      {
+       "heading": "What he asked for",
+       "body": "Spiritual, elegant and artistic, in Spanish first, and nothing that looks like a template."
+      },
+      {
+       "heading": "What's on the site",
+       "body": "One place for everything he makes.",
+       "points": [
+        "A home page that opens like a book, with his new one right below",
+        "A book page with how to order it and three readers reviewing it on video",
+        "His poems and writing, to read quietly or hear in his voice",
+        "His music, playing right on the page",
+        "His story, from Tamuín to Houston, and the consulting and workshops he offers",
+        "A contact form written as a letter to him",
+        "Spanish first, with a switch for English"
+       ]
+      },
+      {
+       "heading": "How I designed it",
+       "body": "A few rounds in Figma until we landed on water colors: mist, turquoise and deep river blue, with a warm gold light. Readable serif headings, no cursive. He approved the design, then I built it and kept polishing it in the browser."
+      },
+      {
+       "heading": "How it's built",
+       "body": "Next.js, React and TypeScript with plain CSS. GSAP and a bit of WebGL turn the pages of the book. Reader answers are saved in a Postgres database and letters arrive by email. It's hosted on Vercel."
+      },
+      {
+       "heading": "After launch",
+       "body": "It went live on November 14, 2026, and I take care of it on a monthly plan. Since launch I've added his readers' video reviews, his corrections and the publisher's order link."
       }
      ]
     }
@@ -683,6 +749,23 @@
      "Preguntas que hacen los clientes, una abierta",
      "Formulario de contacto, con el teléfono a la vista"
     ]
+   },
+   "vazquez": {
+    "pitch": "Un sitio para un poeta y maestro de Houston. Se abre como su libro. Mi primer cliente.",
+    "description": "Trabajo de cliente: un sitio de autor.",
+    "alts": [
+     "La portada se abre como un libro",
+     "Su libro nuevo y dónde lo va a presentar",
+     "La página del libro: de qué trata y cómo conseguirlo",
+     "Lectores reseñando el libro en video",
+     "Sus obras en un solo lugar",
+     "Lee el poema una estrofa a la vez, o míralo leerlo",
+     "Cada texto termina con una pregunta que puedes contestar",
+     "Sus canciones suenan en la misma página",
+     "Su historia, lugar por lugar",
+     "Contactarlo es escribirle una carta",
+     "Un botón para leerlo en inglés"
+    ]
    }
   },
   "caseStudy": {
@@ -886,6 +969,55 @@
       {
        "heading": "Cómo está hecha",
        "body": "Next.js y TypeScript, CSS normal, GSAP para el movimiento de Tidy up y Lenis para el scroll suave. Es una sola página estática, así que carga rápido. Está escondida de Google a propósito, porque la barbería no existe. Las fotos son de Unsplash, gratis."
+      }
+     ]
+    },
+    "vazquez": {
+     "meta": {
+      "title": "Alfonso Vázquez Guzmán | Sitio de autor | Gustavo Arriaga",
+      "description": "Sitio de autor para un poeta y maestro de Houston: una portada que se abre como un libro, sus poemas, su música y una carta para escribirle."
+     },
+     "summary": [
+      "Alfonso fue mi maestro en la escuela. Vio lo que andaba publicando, me escribió y se volvió mi primer cliente. Es poeta y maestro en Houston, y tiene un libro nuevo, Agarrando aire.",
+      "Sus textos estaban en un Google Sites, puro texto corrido. Él quería que la gente lo conociera como escritor, leyera su obra, supiera dónde se presenta y comprara su libro. Así que le diseñé y le programé un sitio que se siente como abrir uno."
+     ],
+     "linked": {
+      "heading": "Cada texto termina con una pregunta",
+      "body": "El poema se lee una estrofa a la vez, con el video donde él lo lee al lado y un botón para verlo completo. Al final viene una pregunta. Los lectores pueden contestarla, y no aparece nada hasta que él lo aprueba desde su correo.",
+      "labels": [
+       "El lector de poemas",
+       "La pregunta del final"
+      ]
+     },
+     "sections": [
+      {
+       "heading": "Lo que pidió",
+       "body": "Algo espiritual, elegante y artístico, primero en español, y que no se vea como plantilla."
+      },
+      {
+       "heading": "Lo que tiene el sitio",
+       "body": "Un solo lugar para todo lo que crea.",
+       "points": [
+        "Una portada que se abre como un libro, con el nuevo justo abajo",
+        "La página del libro, con cómo pedirlo y tres lectores reseñándolo en video",
+        "Sus poemas y textos, para leer en silencio o escucharlos en su voz",
+        "Su música, que suena en la misma página",
+        "Su historia, de Tamuín a Houston, y las asesorías y talleres que ofrece",
+        "Un formulario de contacto escrito como una carta para él",
+        "Primero en español, con un botón para inglés"
+       ]
+      },
+      {
+       "heading": "Cómo lo diseñé",
+       "body": "Unas cuantas rondas en Figma hasta llegar a colores de agua: neblina, turquesa y azul de río, con una luz dorada. Letras fáciles de leer, nada de cursivas. Él aprobó el diseño, lo programé y lo seguí puliendo en el navegador."
+      },
+      {
+       "heading": "Cómo está hecho",
+       "body": "Next.js, React y TypeScript con CSS puro. GSAP y un poco de WebGL pasan las páginas del libro. Las respuestas de los lectores se guardan en una base de datos Postgres y las cartas le llegan por correo. Está en Vercel."
+      },
+      {
+       "heading": "Después del lanzamiento",
+       "body": "Salió el 14 de noviembre de 2026 y yo lo cuido con un plan mensual. Desde entonces le agregué las reseñas en video de sus lectores, sus correcciones y el enlace para pedirlo en la editorial."
       }
      ]
     }

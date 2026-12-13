@@ -28,7 +28,7 @@ export default async function Work({ params }: P) {
               <div className={'screen' + (p.doc ? ' doc' : '')}><Image src={p.shots[lead[p.key]].src} alt={(t.legacy.projects as Record<string, { alts: string[] }>)[p.key].alts[lead[p.key]] ?? p.title} fill sizes="(max-width: 56rem) 92vw, 30vw" style={{ objectFit: p.doc ? 'contain' : 'cover', objectPosition: p.doc ? 'center' : 'top left' }} /></div>
             </div>
             </ViewTransition>
-            <div className="wc-t"><h2 style={{ margin: 0, font: 'inherit' }}><b>{p.title}</b></h2><span className="wc-k">{w.kinds[p.kind]}</span></div>
+            <div className="wc-t"><h2 style={{ margin: 0, font: 'inherit' }}><b>{p.title}</b></h2><span className={'wc-k' + (p.client ? ' is-client' : '')}>{p.client ? (lang === 'es' ? 'Cliente' : 'Client work') : w.kinds[p.kind]}</span></div>
             <p className="wc-o">{t.legacy.projects[p.key].pitch}</p>
             <Chips names={p.cardSkills} />
             <span className="go">{w.read}</span>

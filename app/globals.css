@@ -1157,3 +1157,11 @@ html:lang(es) .cardp .cl-h{font-size:2.25rem;white-space:normal}
 @keyframes card-wipe{from{clip-path:inset(-1rem -1rem 100% -1rem)}to{clip-path:inset(-1rem)}}
 @keyframes card-left{from{opacity:0;translate:-0.875rem 0}}
 @keyframes card-pop{from{opacity:0;scale:.8}}
+
+/* Dec 13, 2026: client work. The clip of a site's signature moment, and the Client tag on Work */
+.clip{margin:0 auto 2.5rem;max-width:64rem}
+.clip video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--sunk)}
+.clip .chrome button{flex:none;border:0;background:none;cursor:pointer;font-family:var(--mono);font-size:0.75rem;color:var(--fg-2);min-height:1.5rem;position:relative}
+.clip .chrome button::after{content:"";position:absolute;inset:-.65rem -.5rem}
+.clip figcaption{margin-top:.625rem;font-size:.875rem;color:var(--fg-3)}
+.wc-k.is-client{flex:none;white-space:nowrap;background:var(--green);color:#000;padding:0.125rem 0.625rem;clip-path:var(--slanted)}

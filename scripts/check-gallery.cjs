@@ -6,7 +6,7 @@ const { chromium } = require(process.env.PW)
   for (const [tag, w, h, m] of [['d', 1440, 900, false], ['p', 390, 844, true]]) {
     const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: m, hasTouch: m }); const p = await ctx.newPage()
     const errs = []; p.on('pageerror', e => errs.push(e.message))
-    for (const slug of ['fadeaway', 'client-portal', 'bracketed']) {
+    for (const slug of ['vazquez', 'fadeaway', 'client-portal', 'bracketed']) {
       await p.goto('http://localhost:4174/work/' + slug, { waitUntil: 'networkidle' }); await p.waitForTimeout(600)
       const pos = async sel => p.$$eval(sel, a => a.map(x => { const r = x.getBoundingClientRect(); return Math.round(r.left) + ',' + Math.round(r.top + scrollY) }).join(' '))
       const page = new Set(), view = new Set()
