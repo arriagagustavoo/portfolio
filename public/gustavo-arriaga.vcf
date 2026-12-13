@@ -1,9 +1,7 @@
 BEGIN:VCARD
 VERSION:3.0
-N:Arriaga;Gustavo;;;
-FN:Gustavo Arriaga
-NICKNAME:Gus
-ORG:arriagagustavoo
+N:;Gus;;;
+FN:Gus
 TITLE:Web designer and developer
 TEL;TYPE=CELL,VOICE:+18324534158
 EMAIL;TYPE=INTERNET,WORK:gus@arriagagustavoo.com
