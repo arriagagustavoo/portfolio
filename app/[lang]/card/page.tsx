@@ -46,7 +46,7 @@ export default async function Card({ params }: P) {
       </div>
       <WorkSwipe items={work} all={t.hero.seeWork} allHref={href(lang, '/work')} prev={t.caseStudy.prev} next={t.caseStudy.next} />
       <div className="cardp-cta">
-        <a className="btn" href="/gustavo-arriaga.vcf" download="Gus.vcf" data-ev="Contact clicked" data-ev-way="vcard">{c.save}</a>
+        <a className="btn" href="/gustavo-arriaga.vcf" download="Gustavo Arriaga.vcf" data-ev="Contact clicked" data-ev-way="vcard">{c.save}</a>
         <a className="btn ghost" href={href(lang, '/') + '?start#estimate'}>{t.nav.estimate}</a>
       </div>
       <div className="pk cardp-pk">
