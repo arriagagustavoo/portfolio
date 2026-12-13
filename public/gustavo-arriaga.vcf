@@ -8,10 +8,12 @@ TITLE:Web designer and developer
 TEL;TYPE=CELL,VOICE:+18324534158
 EMAIL;TYPE=INTERNET,WORK:gus@arriagagustavoo.com
 URL:https://arriagagustavoo.com
-X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/dev.arriagagustavo
- o/
-X-SOCIALPROFILE;TYPE=facebook:https://www.facebook.com/arriagagustavoo/
-X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/arriagagustavoo/
+item1.URL:https://www.instagram.com/dev.arriagagustavoo/
+item1.X-ABLabel:Instagram
+item2.URL:https://www.facebook.com/arriagagustavoo/
+item2.X-ABLabel:Facebook
+item3.URL:https://www.linkedin.com/in/arriagagustavoo/
+item3.X-ABLabel:LinkedIn
 ADR;TYPE=WORK:;;;Houston;TX;;USA
 NOTE:Websites, custom software, graphic design and SEO. English / Español.
 PHOTO;ENCODING=b;TYPE=JPEG:/9j/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgK
