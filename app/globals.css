@@ -1079,7 +1079,7 @@ section:has(>.cs-top){container:cstop / inline-size}
 .cardp-ph{display:block;width:clamp(6.5rem,29vw,9rem);height:0;min-height:100%;align-self:stretch;object-fit:cover;object-position:50% 30%;box-shadow:var(--pop)}
 .cardp-uh{display:flex;align-items:center;gap:0.4rem;margin:0.75rem 0 0;font-size:0.8125rem;color:var(--fg-2)}
 .cardp-uh img{width:1.25rem;height:auto;flex:none}
-.cardp .eb{margin:0;min-height:0}
+.cardp .eb{margin:0;min-height:0;width:max-content}
 .cardp .cl-h{font-size:2.5rem;white-space:nowrap;margin:0.25rem 0 0.75rem}
 html:lang(es) .cardp .cl-h{font-size:2.25rem;white-space:normal}
 .cardp-svc{display:grid;grid-template-columns:repeat(2,max-content);gap:0.5rem 1rem;text-decoration:none;color:var(--fg)}
@@ -1106,3 +1106,29 @@ html:lang(es) .cardp .cl-h{font-size:2.25rem;white-space:normal}
 .cardp-ic a{display:grid;place-items:center;aspect-ratio:8/7;background:var(--card);box-shadow:inset 0 1px 0 var(--edge),0 1px 2px var(--shade)}
 .cardp-ic svg{width:2.125rem;height:2.125rem}
 .cardp .cardp-handle{margin-top:-0.625rem;text-align:center;font-family:var(--mono);font-size:0.8125rem;color:var(--fg-2)}
+.cardp-ic > *,.wsw-ctl button{transition:transform .16s var(--ease-out)}
+.cardp-ic > *:active,.wsw-ctl button:active{transform:scale(.94)}
+/* he waits behind icons that are not there yet: keep him out of sight until he rises */
+.cardp-pk .pkc:not(.up){visibility:hidden}
+/* /card entrance, in order: "hey, I'm Gus" types first, then top to bottom, Cole last (components/Cole.tsx, eager).
+   Never move a slide inside .wsw-track: the scroll snap chases it and jumps back. Move the track. */
+@media (prefers-reduced-motion:no-preference){
+  .cardp .eb{animation:card-type .85s steps(15) .15s backwards}
+  html:lang(es) .cardp .eb{animation-timing-function:steps(16)}
+  .cardp .cl-h{animation:rise .5s var(--ease-out) 1s backwards,glitch 3.2s steps(1) 1.4s infinite}
+  .cardp-ph{animation:card-wipe .7s var(--ease-io) 1.1s backwards}
+  .cardp-svc span,.cardp-uh{animation:card-left .45s var(--ease-out) 1.3s backwards}
+  .cardp-svc span:nth-child(2){animation-delay:1.37s}.cardp-svc span:nth-child(3){animation-delay:1.44s}.cardp-svc span:nth-child(4){animation-delay:1.51s}
+  .cardp-uh{animation-delay:1.6s}
+  .wsw-track{animation:rise .6s var(--ease-out) 1.75s backwards}
+  .wsw-ctl{animation:fadein .4s ease 1.9s backwards}
+  .cardp-cta .btn{animation:rise .45s var(--ease-out) 2.05s backwards}
+  .cardp-cta .btn + .btn{animation-delay:2.15s}
+  .cardp-ic > *{animation:card-pop .35s var(--spring) 2.3s backwards}
+  .cardp-ic > :nth-child(2){animation-delay:2.36s}.cardp-ic > :nth-child(3){animation-delay:2.42s}.cardp-ic > :nth-child(4){animation-delay:2.48s}.cardp-ic > :nth-child(5){animation-delay:2.54s}
+  .cardp-handle{animation:fadein .4s ease 2.6s backwards}
+}
+@keyframes card-type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes card-wipe{from{clip-path:inset(-1rem -1rem 100% -1rem)}to{clip-path:inset(-1rem)}}
+@keyframes card-left{from{opacity:0;translate:-0.875rem 0}}
+@keyframes card-pop{from{opacity:0;scale:.8}}
