@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import Image from 'next/image'
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { trackEvent } from '@/lib/track'
 import { ColePeek } from './Cole'
 import { Chevron, Html } from './bits'
@@ -60,6 +60,8 @@ export default function EstimateCard({ t, e, work }: { t: Dict['card']; e: Dict[
   useLayoutEffect(() => { if (i >= e.q.length && bigRef.current) decode(bigRef.current, fmt(price().b), 650) }, [i]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const go = (p: typeof pane) => { remember(); setPane(p); coleReact(card.current, {}); if (p === 'price' && i === 0) trackEvent('Estimate started') }
+  // ?start (the /card page's Free estimate button) opens straight on the first question
+  useEffect(() => { if (new URLSearchParams(location.search).has('start')) go('price') }, []) // eslint-disable-line react-hooks/exhaustive-deps
   const answer = (k: number) => {
     setPicked(k); coleReact(card.current, {})
     setTimeout(() => {

@@ -207,12 +207,12 @@ a.sch{transition:background .15s ease}
 .lglogo svg{width:1.15em;height:1.15em;flex:none}
 .lglogo b{color:var(--green-text);font-weight:400}
 .studio{margin:1.125rem 0 0;font-size:1.125rem;color:var(--fg-2);line-height:1.6;max-width:44ch}
-.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.75rem;margin-top:1.375rem;max-width:36.25rem}
-.svc > a{display:grid;grid-template-columns:1.75rem minmax(0,1fr);gap:1px 0.5rem;align-items:center;text-decoration:none;color:inherit}
-.svc .chv{width:1.75rem;height:1.75rem;color:var(--green-text);grid-row:1/3;align-self:center;stroke-width:2.5;transition:translate .25s var(--ease-out)}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem clamp(0.5rem,3vw,1.75rem);margin-top:1.375rem;max-width:36.25rem}
+.svc > a{display:grid;grid-template-columns:1.75rem minmax(0,1fr);gap:1px 0.5rem;align-items:center;align-content:start;text-decoration:none;color:inherit}
+.svc .chv{width:1.75rem;height:1.75rem;color:var(--green-text);grid-row:1;align-self:center;stroke-width:2.5;transition:translate .25s var(--ease-out)}
 .svc b{grid-column:2}.svc span{grid-column:2}
 .svc b{font-weight:650;font-size:1rem}
-.svc span{font-size:0.9062rem;color:var(--fg-2)}
+.svc span{font-size:0.9062rem;color:var(--fg-2);line-height:1.4;text-wrap:balance}
 .hablo{display:inline-flex;align-items:center;gap:0.5625rem;padding:0.625rem 1.375rem 0.625rem 1.0625rem;font-family:var(--pixel);font-size:0.875rem;color:var(--green-text);background:color-mix(in srgb,var(--green) 12%,transparent);clip-path:var(--slanted);box-shadow:inset 0 0 0 1.5px var(--green);text-decoration:none;transition:background .15s ease,color .15s ease}
 .hablo svg{width:1.0625rem;height:1.0625rem}
 
@@ -1076,6 +1076,11 @@ section:has(>.cs-top){container:cstop / inline-size}
 .cardp-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem clamp(1rem,4vw,2rem);align-items:center}
 .cardp-ph{display:block;width:clamp(7.5rem,34vw,11rem);height:auto;aspect-ratio:4/5;object-fit:cover;box-shadow:var(--pop)}
 .cardp .h1{margin-top:0.25rem}
-.cardp .lede{margin-top:0.625rem;font-size:1rem}
-.cardp-cta{display:flex;flex-wrap:wrap;gap:0.625rem;margin-top:1.5rem}
-.cardp-cta .btn{flex:1 1 13rem}
+.cardp .lede{margin-top:0.5rem;font-size:1rem}
+.cardp-cta{display:flex;flex-wrap:wrap;gap:0.625rem;margin-top:1.125rem}
+.cardp-cta .btn{flex:1 1 8rem;padding-inline:0.75rem}
+.cardp-cta .btn:first-child{flex-basis:100%}
+.cardp-uh{display:flex;align-items:center;gap:0.4rem;margin-top:0.625rem;font-size:0.8125rem;color:var(--fg-2)}
+.cardp-uh img{width:1.25rem;height:auto;flex:none}
+.cardp .socs.two{margin-top:1.25rem}
+.cardp .socs.two .soc{padding-inline:0.625rem}

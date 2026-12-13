@@ -17,13 +17,14 @@ export default async function Card({ params }: P) {
         <div>
           <p className="eb">{c.eyebrow}</p>
           <h1 className="h1">{c.title} <span className="g">{c.word}</span></h1>
-          <p className="lede">{c.sub}</p>
+          <p className="cardp-uh"><img src="/images/uh-logo.svg" alt="University of Houston" />{c.degree}</p>
         </div>
         <img className="cardp-ph" src="/images/gus-arriaga.webp" alt="Gustavo Arriaga" width={112} height={112} />
       </div>
       <div className="cardp-cta">
         <a className="btn" href="/gustavo-arriaga.vcf" download="Gustavo Arriaga.vcf" data-ev="Contact clicked" data-ev-way="vcard">{c.save}</a>
-        <a className="btn ghost" href={href(lang, '/') + '#estimate'}>{t.nav.estimate}</a>
+        <a className="btn ghost" href={href(lang, '/work')}>{c.work}</a>
+        <a className="btn ghost" href={href(lang, '/') + '?start#estimate'}>{c.estimate}</a>
       </div>
       <Socials t={t} two />
     </section>
