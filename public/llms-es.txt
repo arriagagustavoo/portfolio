@@ -22,3 +22,4 @@ Versión en inglés: https://arriagagustavoo.com (resumen en https://arriagagust
 ## Páginas
 
 - [Inicio](https://arriagagustavoo.com/es) · [Trabajo](https://arriagagustavoo.com/es/work) · [Servicios](https://arriagagustavoo.com/es/services) · [Preguntas](https://arriagagustavoo.com/es/faq) · [Sobre mí](https://arriagagustavoo.com/es/about) · [Dev](https://arriagagustavoo.com/es/dev) · [Contacto](https://arriagagustavoo.com/es/contact)
+- [Caso de estudio: Alfonso Vázquez Guzmán](https://arriagagustavoo.com/es/work/vazquez): trabajo de cliente, un sitio de autor para un poeta y maestro de Houston; en vivo en https://alfonsovazquezguzmanescritoryconsultor.com
