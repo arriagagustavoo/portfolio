@@ -8,7 +8,7 @@ const visible = (el: Element) => { const r = el.getBoundingClientRect(); return 
 /** Cole peeking over the top edge of whatever sits next to him in a .pk wrapper.
  *  He rises when it scrolls in, waves hello once, follows the cursor, blinks, glitches now and then,
  *  and hops when the element tells him to (see coleReact in lib/cole.ts). */
-export function ColePeek({ say, center }: { say?: string; center?: boolean }) {
+export function ColePeek({ say, center, eager }: { say?: string; center?: boolean; /** rise even when it sits at the bottom of the screen */ eager?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const el = ref.current!
@@ -34,7 +34,7 @@ export function ColePeek({ say, center }: { say?: string; center?: boolean }) {
         if (say) { timers.push(window.setTimeout(() => el.classList.add('talk'), 900)); timers.push(window.setTimeout(() => el.classList.remove('talk'), 3200)) }
         timers.push(window.setTimeout(wave, 1300))
       }, reduced() ? 0 : 600))
-    }, { rootMargin: '0px 0px -20% 0px' })
+    }, { rootMargin: eager ? '0px' : '0px 0px -20% 0px' })
     io.observe(el)
     const move = (e: PointerEvent) => {
       last = performance.now()
@@ -55,7 +55,7 @@ export function ColePeek({ say, center }: { say?: string; center?: boolean }) {
       timers.push(idle)
     }
     return () => { io.disconnect(); removeEventListener('pointermove', move); el.removeEventListener('cole', react); timers.forEach(t => { clearTimeout(t); clearInterval(t) }) }
-  }, [say])
+  }, [say, eager])
   return (
     <div ref={ref} className={'pkc' + (center ? ' c' : '')} aria-hidden="true">
       <span style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: peekBack + peekFront }} />
