@@ -1110,23 +1110,48 @@ html:lang(es) .cardp .cl-h{font-size:2.25rem;white-space:normal}
 .cardp-ic > *:active,.wsw-ctl button:active{transform:scale(.94)}
 /* he waits behind icons that are not there yet: keep him out of sight until he rises */
 .cardp-pk .pkc:not(.up){visibility:hidden}
+/* the opening (1.7s): the [:] brackets fly in from two corners and lock, a green cut, then they pull the screen apart.
+   The entrance below waits for it: its delays start 1.3s in. */
+.intro{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .intro{display:grid;place-items:center;position:fixed;inset:0;z-index:100;overflow:hidden;animation:intro-done 0s 1.7s forwards}
+  .intro i{position:absolute;inset:0;background:var(--sunk);clip-path:polygon(0 0,100% 100%,0 100%);animation:intro-a .55s var(--ease-io) 1.15s forwards}
+  .intro i + i{clip-path:polygon(0 0,100% 0,100% 100%);animation-name:intro-b}
+  .intro i::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 3px),var(--green) 0 calc(50% + 3px),transparent 0);animation:card-type .25s var(--ease-out) .85s backwards}
+  .intro-id{position:relative;display:grid;justify-items:center;gap:1.5rem;font-family:var(--pixel);font-size:1.125rem}
+  .intro-id b{color:var(--green-text);font-weight:400}
+  .intro-id span{animation:card-type .4s steps(15) .55s backwards,intro-out .2s ease 1.15s forwards}
+  .intro-lock{width:9rem;height:9rem;overflow:visible;animation:flash .3s steps(1) .46s}
+  .intro .b1{animation:intro-b1 .5s var(--ease-out) backwards,intro-a1 .55s var(--ease-io) 1.15s forwards}
+  .intro .b2{animation:intro-b2 .5s var(--ease-out) backwards,intro-a2 .55s var(--ease-io) 1.15s forwards}
+  .intro .d{transform-box:fill-box;transform-origin:center;animation:card-pop .3s var(--spring) .36s backwards,intro-out .2s ease 1.15s forwards}
+  .intro .d + .d{animation-delay:.44s,1.15s}
+}
+@keyframes intro-done{to{visibility:hidden}}
+@keyframes intro-a{to{translate:-100% 100%}}
+@keyframes intro-b{to{translate:100% -100%}}
+@keyframes intro-b1{from{translate:-500px 500px;opacity:0}}
+@keyframes intro-a1{to{translate:-600px 600px;opacity:0}}
+@keyframes intro-b2{from{translate:500px -500px;opacity:0}}
+@keyframes intro-a2{to{translate:600px -600px;opacity:0}}
+@keyframes intro-out{to{opacity:0}}
 /* /card entrance, in order: "hey, I'm Gus" types first, then top to bottom, Cole last (components/Cole.tsx, eager).
    Never move a slide inside .wsw-track: the scroll snap chases it and jumps back. Move the track. */
 @media (prefers-reduced-motion:no-preference){
-  .cardp .eb{animation:card-type .85s steps(15) .15s backwards}
+  .cardp .eb{animation:card-type .85s steps(15) 1.45s backwards}
   html:lang(es) .cardp .eb{animation-timing-function:steps(16)}
-  .cardp .cl-h{animation:rise .5s var(--ease-out) 1s backwards,glitch 3.2s steps(1) 1.4s infinite}
-  .cardp-ph{animation:card-wipe .7s var(--ease-io) 1.1s backwards}
-  .cardp-svc span,.cardp-uh{animation:card-left .45s var(--ease-out) 1.3s backwards}
-  .cardp-svc span:nth-child(2){animation-delay:1.37s}.cardp-svc span:nth-child(3){animation-delay:1.44s}.cardp-svc span:nth-child(4){animation-delay:1.51s}
-  .cardp-uh{animation-delay:1.6s}
-  .wsw-track{animation:rise .6s var(--ease-out) 1.75s backwards}
-  .wsw-ctl{animation:fadein .4s ease 1.9s backwards}
-  .cardp-cta .btn{animation:rise .45s var(--ease-out) 2.05s backwards}
-  .cardp-cta .btn + .btn{animation-delay:2.15s}
-  .cardp-ic > *{animation:card-pop .35s var(--spring) 2.3s backwards}
-  .cardp-ic > :nth-child(2){animation-delay:2.36s}.cardp-ic > :nth-child(3){animation-delay:2.42s}.cardp-ic > :nth-child(4){animation-delay:2.48s}.cardp-ic > :nth-child(5){animation-delay:2.54s}
-  .cardp-handle{animation:fadein .4s ease 2.6s backwards}
+  .cardp .cl-h{animation:rise .5s var(--ease-out) 2.3s backwards,glitch 3.2s steps(1) 2.7s infinite}
+  .cardp-ph{animation:card-wipe .7s var(--ease-io) 2.4s backwards}
+  .cardp-svc span,.cardp-uh{animation:card-left .45s var(--ease-out) 2.6s backwards}
+  .cardp-svc span:nth-child(2){animation-delay:2.67s}.cardp-svc span:nth-child(3){animation-delay:2.74s}.cardp-svc span:nth-child(4){animation-delay:2.81s}
+  .cardp-uh{animation-delay:2.9s}
+  .wsw-track{animation:rise .6s var(--ease-out) 3.05s backwards}
+  .wsw-ctl{animation:fadein .4s ease 3.2s backwards}
+  .cardp-cta .btn{animation:rise .45s var(--ease-out) 3.35s backwards}
+  .cardp-cta .btn + .btn{animation-delay:3.45s}
+  .cardp-ic > *{animation:card-pop .35s var(--spring) 3.6s backwards}
+  .cardp-ic > :nth-child(2){animation-delay:3.66s}.cardp-ic > :nth-child(3){animation-delay:3.72s}.cardp-ic > :nth-child(4){animation-delay:3.78s}.cardp-ic > :nth-child(5){animation-delay:3.84s}
+  .cardp-handle{animation:fadein .4s ease 3.9s backwards}
 }
 @keyframes card-type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes card-wipe{from{clip-path:inset(-1rem -1rem 100% -1rem)}to{clip-path:inset(-1rem)}}

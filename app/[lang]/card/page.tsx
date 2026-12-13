@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Mark } from '@/components/bits'
 import { WorkSwipe } from '@/components/WorkSwipe'
 import { ColePeek } from '@/components/Cole'
 import { Icon } from '@/components/bits'
@@ -27,6 +28,11 @@ export default async function Card({ params }: P) {
   const services = es ? ['Sitios web', 'Software', 'Diseño', 'SEO'] : ['Websites', 'Software', 'Design', 'SEO']
   return (
     <section className="wrap sec first cardp">
+      {/* the opening, pure CSS so it covers the page from the first paint */}
+      <div className="intro" aria-hidden="true">
+        <i /><i />
+        <div className="intro-id"><Mark className="intro-lock" /><span>arriagagustav<b>oo</b></span></div>
+      </div>
       <div className="cardp-top">
         <div className="cardp-say">
           <p className="eb">{c.eyebrow}</p>

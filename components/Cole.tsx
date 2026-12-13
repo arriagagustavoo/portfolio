@@ -33,7 +33,7 @@ export function ColePeek({ say, center, eager }: { say?: string; center?: boolea
         el.classList.add('up')
         if (say) { timers.push(window.setTimeout(() => el.classList.add('talk'), 900)); timers.push(window.setTimeout(() => el.classList.remove('talk'), 3200)) }
         timers.push(window.setTimeout(wave, 1300))
-      }, reduced() ? 0 : eager ? 2700 : 600))
+      }, reduced() ? 0 : eager ? 4000 : 600))
     }, { rootMargin: eager ? '0px' : '0px 0px -20% 0px' })
     io.observe(el)
     const move = (e: PointerEvent) => {
