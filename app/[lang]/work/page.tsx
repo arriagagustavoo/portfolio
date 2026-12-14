@@ -21,7 +21,7 @@ export default async function Work({ params }: P) {
       <div className="head2"><h1 className="h1">{w.title}</h1><p className="lede">{w.intro}</p></div>
       <WorkGrid filters={[['all', w.filters.all], ['websites', w.filters.websites], ['software', w.filters.software], ['design', w.filters.design]]} kinds={projects.map(p => p.kind)} empty={w.empty}>
         {projects.map((p, k) => (
-          <Link key={p.slug} className="wcard" data-kind={p.kind} href={href(lang, '/work/' + p.slug)} transitionTypes={['nav-forward']} data-reveal style={{ transitionDelay: k * 80 + 'ms' }}>
+          <Link key={p.slug} className="wcard" data-kind={p.kind} href={href(lang, '/work/' + p.slug)} transitionTypes={['nav-forward']} data-reveal style={{ '--d': (k % 3) * 80 + 'ms' } as React.CSSProperties}>
             <ViewTransition name={'shot-' + p.slug} share="morph" default="none">
             <div className="browser">
               <div className="chrome"><span className="lights"><i /><i /><i /></span><span className="url">{p.url}</span></div>

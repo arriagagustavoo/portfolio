@@ -155,7 +155,7 @@ export function Motion() {
   useEffect(() => {
     // smooth scrolling is a vestibular trigger: never started under reduced motion, and torn down if the setting changes
     const mq = matchMedia('(prefers-reduced-motion: reduce)')
-    let lenis: { raf: (t: number) => void; destroy: () => void } | null = null, raf = 0, alive = true
+    let lenis: { raf: (t: number) => void; destroy: () => void; reset: () => void } | null = null, raf = 0, alive = true
     const start = () => {
       if (mq.matches || lenis) return
       import('lenis').then(({ default: Lenis }) => {
@@ -167,8 +167,11 @@ export function Motion() {
     }
     const stop = () => { cancelAnimationFrame(raf); lenis?.destroy(); lenis = null }
     const change = () => (mq.matches ? stop() : start())
+    // a link clicked mid-glide (scrolling up to bring the header back is one) kept gliding and undid the jump to the new page's top
+    const settle = (e: MouseEvent) => { if ((e.target as Element | null)?.closest?.('a[href]')) lenis?.reset() }
     start(); mq.addEventListener('change', change)
-    return () => { alive = false; mq.removeEventListener('change', change); stop() }
+    addEventListener('click', settle, true)
+    return () => { alive = false; mq.removeEventListener('change', change); removeEventListener('click', settle, true); stop() }
   }, [])
   useEffect(() => {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { rootMargin: '0px 0px -8% 0px' })
@@ -186,7 +189,7 @@ export function Motion() {
       el.setAttribute('aria-label', text); decode(el, text, Math.min(700, 260 + text.length * 22))
       setTimeout(() => { el.removeAttribute('aria-label'); el.style.height = ''; el.style.maxWidth = ''; el.style.whiteSpace = '' }, 900)
     }), { rootMargin: '0px 0px -12% 0px' })
-    document.querySelectorAll<HTMLElement>('main .h2').forEach(el => hd.observe(el))
+    document.querySelectorAll<HTMLElement>('main .h2, main .chap > h2, main .fgrp > .h3').forEach(el => hd.observe(el))
     return () => { io.disconnect(); hd.disconnect() }
   }, [path])
   return null

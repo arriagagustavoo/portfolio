@@ -101,7 +101,7 @@ export default async function Case({ params }: P) {
         ))}
         {p.repo && <p className="note"><a className="lnk" href={p.repo} target="_blank" rel="noopener noreferrer">GitHub</a></p>}
         <div className="acts end" data-reveal><span className="lede" style={{ margin: 0 }}>{c.cta}</span><Link className="btn" href={href(lang, '/contact')}>{c.ctaBtn}</Link></div>
-        <nav className="pn" aria-label={c.all}>
+        <nav className="pn" data-reveal aria-label={c.all}>
           <Link className="pn-p" href={href(lang, '/work/' + prev.slug)} rel="prev"><span>{c.prev}</span><b>{prev.title}</b></Link>
           <Link className="pn-all" href={href(lang, '/work')} transitionTypes={['nav-back']}>{c.all}</Link>
           <Link className="pn-n" href={href(lang, '/work/' + next.slug)} rel="next"><span>{c.next}</span><b>{next.title}</b></Link>

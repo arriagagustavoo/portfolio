@@ -1165,3 +1165,20 @@ html:lang(es) .cardp .cl-h{font-size:2.25rem;white-space:normal}
 .clip .chrome button::after{content:"";position:absolute;inset:-.65rem -.5rem}
 .clip figcaption{margin-top:.625rem;font-size:.875rem;color:var(--fg-3)}
 .wc-k.is-client{flex:none;white-space:nowrap;background:var(--green);color:#000;padding:0.125rem 0.625rem;clip-path:var(--slanted)}
+
+/* Dec 14, 2026: motion consistency. Every page top arrives the way the home hero does (CSS, so a heading never waits on JS),
+   the About photo wipes in like the home and /card ones, and the contact form arrives like the home form */
+@media (prefers-reduced-motion:no-preference){
+  .sec.first:not(.cardp) :is(.crumb,.h1,.big-h,.head2 .lede,.dev-h .lede,.ab2 .lede,.ct2 .lede,.cs-sum,.filt,.whatido,.cs-top .meta,.facts,.dev-h .acts,.cs-top .chips,.cs-cta,.ab2 .quote,.cole-mini,.follow,.where,.cs-top > :last-child){animation-name:rise;animation-duration:.7s;animation-timing-function:var(--ease-out);animation-fill-mode:backwards}
+  .sec.first:not(.cardp) :is(.h1,.big-h){animation-delay:.05s}
+  .sec.first:not(.cardp) :is(.lede,.cs-sum){animation-delay:.13s}
+  .sec.first:not(.cardp) :is(.filt,.whatido,.meta,.facts,.dev-h .acts,.cs-top > :last-child){animation-delay:.21s}
+  .sec.first:not(.cardp) :is(.chips,.cs-cta,.quote){animation-delay:.29s}
+  .sec.first:not(.cardp) :is(.cole-mini,.where){animation-delay:.37s}
+  .sec.first:not(.cardp) .follow{animation-delay:.45s}
+  .ab2-r .photo{animation:card-wipe .9s var(--ease-io) .2s backwards}
+  .ct2 .cform > *{animation:qin .45s var(--ease-out) .25s backwards}
+  .ct2 .cform > :nth-child(2){animation-delay:.31s}.ct2 .cform > :nth-child(3){animation-delay:.37s}.ct2 .cform > :nth-child(4){animation-delay:.43s}.ct2 .cform > :nth-child(n+5){animation-delay:.49s}
+}
+/* Work cards: the reveal's transition list had dropped the hover lift, and the stagger now runs per column, not down the whole grid */
+.js .wcard[data-reveal]{transition:opacity .7s var(--ease-out),translate .7s var(--ease-out),transform .3s var(--ease-out);transition-delay:var(--d,0s),var(--d,0s),0s}
