@@ -1182,3 +1182,37 @@ html:lang(es) .cardp .cl-h{font-size:2.25rem;white-space:normal}
 }
 /* Work cards: the reveal's transition list had dropped the hover lift, and the stagger now runs per column, not down the whole grid */
 .js .wcard[data-reveal]{transition:opacity .7s var(--ease-out),translate .7s var(--ease-out),transform .3s var(--ease-out);transition-delay:var(--d,0s),var(--d,0s),0s}
+
+/* Dec 14, 2026: client reviews. Google's own marks (the G, yellow stars) so they read as reviews at a glance */
+.rv-stars{display:inline-flex;gap:0.0625rem;color:#fbbc04;line-height:1}
+.rv-stars svg{width:1em;height:1em}
+.rv-g{width:1.0625rem;height:1.0625rem;flex:none}
+.rv-mini{margin:0 0 1rem;padding:0.875rem 1rem 0.875rem 1.125rem;background:var(--card);box-shadow:inset 0 1px 0 var(--edge);clip-path:var(--slant-s);max-width:30rem;text-align:left}
+.rv-mini .rv-top{display:flex;align-items:center;gap:0.5rem;font-size:0.9375rem}
+.rv-mini blockquote{margin:0.5rem 0 0.375rem;font-size:1rem;line-height:1.45;color:var(--fg)}
+.rv-mini figcaption{font-size:0.8125rem;color:var(--fg-2)}
+.rv-mini figcaption a{color:inherit;text-underline-offset:0.2em}
+.cl3-h .rv-mini{margin:1.125rem auto 0}
+.cs-top .rv-mini{margin:1.25rem 0 0;order:4}
+.rv-card{margin:0 auto 2.5rem;max-width:52rem;padding:clamp(1.25rem,3vw,2rem);background:var(--raised);box-shadow:var(--pop),inset 0 1px 0 var(--edge);margin-left:max(0.3125rem,calc((100% - 52rem) / 2))}
+.rv-head{display:flex;align-items:center;gap:0.75rem}
+.rv-head b{display:block;font-size:1.0625rem}.rv-head small{color:var(--fg-2);font-size:0.875rem}
+.rv-av{width:2.75rem;height:2.75rem;flex:none;display:grid;place-items:center;background:var(--green);color:#000;font-weight:800;font-size:1.125rem;clip-path:var(--slant-s)}
+.rv-head .rv-g{margin-left:auto;width:1.5rem;height:1.5rem}
+.rv-card > .rv-stars{margin-top:1rem;font-size:1.25rem}
+.rv-card blockquote{margin:0.625rem 0 0;font-size:clamp(1.0625rem,1.6vw,1.25rem);line-height:1.6;color:var(--fg)}
+.rv-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem 1rem;margin-top:1.125rem;font-size:0.875rem;color:var(--fg-3)}
+.rv-chip b{font-family:var(--body);font-weight:800}
+.rv-chip .rv-stars{font-size:0.8125rem}
+.rv-band{display:flex;flex-wrap:wrap;gap:1.5rem clamp(1.5rem,4vw,3.5rem);align-items:center}
+.rv-sum{flex:1 1 13rem;display:grid;justify-items:start;gap:0.5rem;text-decoration:none;color:inherit}
+.rv-sum .rv-n{font-size:clamp(3.5rem,7vw,5.5rem);font-weight:850;letter-spacing:-.045em;line-height:.9}
+.rv-sum .rv-stars{font-size:1.5rem}
+.rv-sum > span:last-child{display:inline-flex;align-items:center;gap:0.5rem;font-family:var(--pixel);font-size:0.875rem;color:var(--fg-2)}
+.rv-sum .chv{width:1rem;height:1rem;color:var(--green-text);transition:translate .25s var(--ease-out)}
+.rv-sum:hover .chv{translate:0.25rem 0}
+.rv-band .rv-card{flex:999 1 26rem;margin:0 0 0 0.3125rem}
+@media (prefers-reduced-motion:no-preference){.sec.first:not(.cardp) .cs-top .rv-mini{animation:rise .7s var(--ease-out) .37s backwards}}
+/* preview only: Gus's options bar sets data-rvhome / data-rvchip / data-rvcase on <html> */
+html[data-rvhome]:not([data-rvhome="feat"]) [data-rv="feat"],html[data-rvhome]:not([data-rvhome="band"]) [data-rv="band"],html[data-rvhome]:not([data-rvhome="cta"]) [data-rv="cta"],html[data-rvchip]:not([data-rvchip="on"]) [data-rv="chip"],html[data-rvcase]:not([data-rvcase="top"]):not([data-rvcase="both"]) [data-rv="top"],html[data-rvcase]:not([data-rvcase="card"]):not([data-rvcase="both"]) [data-rv="card"]{display:none!important}
+.rv-stars svg{color:inherit}

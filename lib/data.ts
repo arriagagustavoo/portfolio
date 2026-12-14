@@ -109,3 +109,14 @@ export const contact = {
 
 // Web3Forms keys are public by design (the form posts from the browser); same key as the old site
 export const WEB3FORMS_KEY = '0fc04ae8-b271-4e9f-a6a4-b89234a02aea'
+
+// real Google reviews, word for word (Alfonso knows it's featured). The rating and count come from Google: lib/google.ts
+export const googleProfile = 'https://www.google.com/maps?cid=12568473080583635988'
+export const reviews = {
+  vazquez: {
+    name: 'Alfonso Vázquez Guzmán', role: { en: 'Poet and educator, Houston', es: 'Poeta y educador, Houston' },
+    text: 'It was nice working with Gustavo Arriaga, website designer. He did an excellent job on my website, he listened to my needs as a consultant and writer. Gustavo pays close attention to the details, built it user friendly and visiting the website is a great experience. You can find all the information my readers need and at the same time showcases my artistic and literary work. Gustavo did better than I expected and added features that gave my site a sophisticated and modern edge.',
+    short: 'Gustavo did better than I expected and added features that gave my site a sophisticated and modern edge.',
+    hi: 'Gustavo did better than I expected',
+  },
+}

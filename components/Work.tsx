@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { useEffect, useImperativeHandle, useRef, useState, ViewTransition } from 'react'
 import { Chevron, Chips } from './bits'
 
-type P = { title: string; url: string; href: string; doc?: boolean; text: string; skills: string[]; shots: string[] }
+type P = { title: string; url: string; href: string; doc?: boolean; text: string; skills: string[]; shots: string[]; review?: React.ReactNode }
 const flash = (el: Element | null) => { if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return; el.classList.remove('flash'); void (el as HTMLElement).offsetWidth; el.classList.add('flash') }
 
 /** featured work: three browser windows stacked like a desktop. Arrows flip screenshots, the front screen opens the case study */
@@ -32,6 +32,7 @@ export function FeaturedStack({ head, items, words }: { head?: React.ReactNode; 
         <Link className="pall" href={words.seeAllHref}>{words.seeAll}<Chevron className="chv" /></Link>
         <div className="pdet" aria-live="polite">
           <p>{cur.text}</p>
+          {cur.review}
           <Chips names={cur.skills} />
           <Link className="lnk" href={cur.href} transitionTypes={['nav-forward']}>{words.read}</Link>
         </div>
