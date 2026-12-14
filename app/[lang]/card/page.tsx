@@ -4,6 +4,8 @@ import { WorkSwipe } from '@/components/WorkSwipe'
 import { ColePeek } from '@/components/Cole'
 import { Icon } from '@/components/bits'
 import { EmailLink } from '@/components/Forms'
+import { RatingChip } from '@/components/Reviews'
+import { googleRating } from '@/lib/google'
 import { getDict } from '@/lib/content/site'
 import Link from 'next/link'
 import { contact, lead, projects } from '@/lib/data'
@@ -16,7 +18,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> { const
 
 export default async function Card({ params }: P) {
   const { lang } = await params
-  const t = getDict(lang), c = t.contactCard, es = lang === 'es'
+  const t = getDict(lang), c = t.contactCard, es = lang === 'es', r = await googleRating()
   // the four projects in the swipe, each with a few words on what it is
   const what = es
     ? ['Sitio de barbería (ejemplo)', 'Sitio de autor, mi primer cliente', 'Propuestas, facturas y avances', 'Los documentos que envío a clientes']
@@ -49,6 +51,7 @@ export default async function Card({ params }: P) {
         <a className="btn" href="/gustavo-arriaga.vcf" download="Gustavo Arriaga.vcf" data-ev="Contact clicked" data-ev-way="vcard">{c.save}</a>
         <a className="btn ghost est-q" href={href(lang, '/') + '?start#estimate'}>{t.nav.estimate}</a>
       </div>
+      <div className="cardp-rv"><RatingChip lang={lang} r={r} /></div>
       <div className="pk cardp-pk">
         <ColePeek center eager />
         <div className="cardp-ic">

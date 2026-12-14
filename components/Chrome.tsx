@@ -21,7 +21,7 @@ export function Backdrop() {
   useEffect(() => {
     const el = ref.current!
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-    const lit = [...el.querySelectorAll<HTMLElement>('.light, .logs')]
+    const lit = [...el.querySelectorAll<HTMLElement>('.light, .veil')]
     let tx = 30, ty = 25, cx = 30, cy = 25, raf = 0
     const loop = () => {
       cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12
@@ -55,8 +55,8 @@ export function Backdrop() {
   const rows = Array.from({ length: 30 }, (_, r) => Array.from({ length: 4 }, (_, c) => { const l = LOG[(r * 3 + c * 5) % LOG.length]; return `[${l[0]}]  ${l[1]}  ${l[2]}          ` }).join(''))
   return (
     <div className="backdrop" ref={ref} aria-hidden="true">
-      <div className="stripes" /><div className="light" />
       <div className="logs">{rows.map((r, i) => <div key={i}>{r}</div>)}</div>
+      <div className="veil" /><div className="stripes" /><div className="light" />
     </div>
   )
 }
