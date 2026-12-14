@@ -28,6 +28,7 @@ async function scrollTo(page, y) {
 
 async function shoot(browser, size, suffix) {
   const page = await open(browser, size), errors = []
+  if (cfg.time) await page.clock.setFixedTime(new Date(cfg.time)) // sites that change with the hour (open / closed)
   page.on('pageerror', e => errors.push(e.message))
   for (const s of cfg.shots) {
     if (process.env.ONLY && !process.env.ONLY.split(',').includes(s.name)) continue
@@ -46,7 +47,7 @@ async function shoot(browser, size, suffix) {
     await page.waitForTimeout(1800)
     const png = await page.screenshot()
     await sharp(png).webp({ quality: 82 }).toFile(path.join(out, s.name + suffix + '.webp'))
-    if (!suffix && s.name === cfg.shots[0].name) for (const q of ['', '-es']) {
+    if (!suffix && !s.size && s.name === cfg.shots[0].name) for (const q of ['', '-es']) {
       await sharp(png).resize(1200, 630, { fit: 'cover', position: 'top' }).jpeg({ quality: 85 }).toFile(path.join(root, 'og', `work-${slug}${q}.jpg`))
     }
     console.log('shot', s.name + suffix)

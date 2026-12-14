@@ -76,7 +76,7 @@ export const projects: Project[] = [
   },
   {
     // live: the deployed demo (also served at fadeaway-starter.vercel.app)
-    slug: 'fadeaway', key: 'fadeaway', title: 'Fadeaway', kind: 'websites', url: 'starter.arriagagustavoo.com', example: true, live: 'https://starter.arriagagustavoo.com',
+    slug: 'fadeaway', key: 'fadeaway', title: 'Fadeaway', kind: 'websites', url: 'starter.arriagagustavoo.com', example: true, card: fa('card'), live: 'https://starter.arriagagustavoo.com',
     cardSkills: ['Figma', 'Next.js', 'TypeScript', 'React'],
     skills: ['Figma', 'Next.js', 'TypeScript', 'React', 'CSS', 'Playwright'],
     shots: [FA('hero', true), FA('tidy', true), FA('panel'), FA('hours', true), FA('barbers'), FA('picked', true), FA('reviews', true), FA('review-open'), FA('about'), FA('faq'), FA('contact', true)],
