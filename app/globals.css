@@ -1214,5 +1214,5 @@ html:lang(es) .cardp .cl-h{font-size:2.25rem;white-space:normal}
 .rv-band .rv-card{flex:999 1 26rem;margin:0 0 0 0.3125rem}
 @media (prefers-reduced-motion:no-preference){.sec.first:not(.cardp) .cs-top .rv-mini{animation:rise .7s var(--ease-out) .37s backwards}}
 /* preview only: Gus's options bar sets data-rvhome / data-rvchip / data-rvcase on <html> */
-html[data-rvhome]:not([data-rvhome="feat"]) [data-rv="feat"],html[data-rvhome]:not([data-rvhome="band"]) [data-rv="band"],html[data-rvhome]:not([data-rvhome="cta"]) [data-rv="cta"],html[data-rvchip]:not([data-rvchip="on"]) [data-rv="chip"],html[data-rvcase]:not([data-rvcase="top"]):not([data-rvcase="both"]) [data-rv="top"],html[data-rvcase]:not([data-rvcase="card"]):not([data-rvcase="both"]) [data-rv="card"]{display:none!important}
+html[data-rvhome]:not([data-rvhome="feat"]) [data-rv="feat"],html[data-rvhome]:not([data-rvhome="band"]) [data-rv="band"],html[data-rvhome]:not([data-rvhome="cta"]) [data-rv="cta"],html[data-rvchip]:not([data-rvchip="on"]) [data-rv="chip"],html[data-rvcase]:not([data-rvcase="top"]) [data-rv="top"],html[data-rvcase]:not([data-rvcase="card"]) [data-rv="card"],html[data-rvcase]:not([data-rvcase="end"]) [data-rv="end"]{display:none!important}
 .rv-stars svg{color:inherit}

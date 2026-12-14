@@ -1,6 +1,6 @@
 // The Business Profile's star rating and review count, straight from Google (Places API, refreshed hourly).
 // Until GOOGLE_PLACES_KEY and GOOGLE_PLACE_ID are set on Vercel it uses the last numbers read by hand.
-export const MIN_REVIEWS = 3 // the live site shows the stars from this many reviews on
+export const MIN_REVIEWS = 5 // the live site shows the stars from this many reviews on (Spiegel: the lift comes with the first five)
 const LAST = { rating: 5, count: 2 } // Dec 14, 2026; one of the two is the Maria Rangel test review
 
 export async function googleRating(): Promise<{ rating: number; count: number }> {
