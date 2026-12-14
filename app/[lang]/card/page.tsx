@@ -23,7 +23,7 @@ export default async function Card({ params }: P) {
     : ['Barbershop website (example)', 'Author website, my first client', 'Proposals, invoices and progress', 'The documents I send clients']
   const work = ['fadeaway', 'vazquez', 'client-portal', 'bracketed'].map((slug, k) => {
     const p = projects.find(x => x.slug === slug)!
-    return { title: p.title, what: what[k], src: p.shots[lead[p.key]].src, href: href(lang, '/work/' + slug) }
+    return { title: p.title, what: what[k], src: p.card ?? p.shots[lead[p.key]].src, href: href(lang, '/work/' + slug) }
   })
   const services = es ? ['Sitios web', 'Software', 'Diseño', 'SEO'] : ['Websites', 'Software', 'Design', 'SEO']
   return (

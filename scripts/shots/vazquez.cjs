@@ -4,6 +4,8 @@ module.exports = {
   locale: 'es-MX', // the site is Spanish first, and an English browser gets the "Read in English?" hint over the shot
   shots: [
     { name: 'hero', path: '/' },
+    // the cards' browser frame is 2560/1240: shot at that shape so the whole hero shows, book included (Gus, Dec 14). Not in the gallery
+    { name: 'card', path: '/', size: { width: 1440, height: 698 }, phone: false },
     { name: 'banner', path: '/', find: 'Nuevo libro', offset: 190, phoneOffset: 300 },
     { name: 'book', path: '/libros/agarrando-aire' },
     { name: 'reviews', path: '/libros/agarrando-aire', find: 'Lo que dicen', offset: 130 },

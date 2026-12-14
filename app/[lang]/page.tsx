@@ -28,7 +28,7 @@ export default async function Home({ params }: P) {
     title: p.title, url: p.url, href: href(lang, '/work/' + p.slug), doc: p.doc,
     review: p.key === 'vazquez' ? <Opt k="feat"><ReviewMini lang={lang} /></Opt> : undefined,
     text: t.legacy.projects[p.key].pitch, skills: p.cardSkills,
-    shots: [p.shots[lead[p.key]].src, ...p.shots.filter((_, k) => k !== lead[p.key]).map(s => s.src)],
+    shots: [p.card ?? p.shots[lead[p.key]].src, ...p.shots.filter((_, k) => k !== lead[p.key]).map(s => s.src)],
   }))
   return (
     <>

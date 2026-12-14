@@ -14,6 +14,8 @@ export type Project = {
   kind: 'software' | 'design' | 'websites'
   url: string
   doc?: boolean
+  /** the lead image on cards (home, Work, /card), shot at their frame's 2560/1240 shape so nothing is cut off */
+  card?: string
   cardSkills: string[]
   skills: string[]
   repo?: string
@@ -42,7 +44,7 @@ const PC = (f: string): Shot => ({ src: cp('Client-' + f), w: 2560, h: 1280, pho
 
 export const projects: Project[] = [
   {
-    slug: 'vazquez', key: 'vazquez', title: 'Alfonso Vázquez Guzmán', kind: 'websites', url: 'alfonsovazquezguzmanescritoryconsultor.com', client: true,
+    slug: 'vazquez', key: 'vazquez', title: 'Alfonso Vázquez Guzmán', kind: 'websites', url: 'alfonsovazquezguzmanescritoryconsultor.com', client: true, card: vz('card'),
     live: 'https://alfonsovazquezguzmanescritoryconsultor.com', clip: vz('clip').replace('.webp', '.mp4'),
     cardSkills: ['Figma', 'Next.js', 'TypeScript', 'React'],
     skills: ['Figma', 'Next.js', 'TypeScript', 'React', 'CSS', 'PostgreSQL', 'Playwright'],

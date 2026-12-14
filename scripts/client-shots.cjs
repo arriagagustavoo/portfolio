@@ -32,6 +32,7 @@ async function shoot(browser, size, suffix) {
   for (const s of cfg.shots) {
     if (process.env.ONLY && !process.env.ONLY.split(',').includes(s.name)) continue
     if (suffix && s.phone === false) continue
+    if (!suffix) await page.setViewportSize(s.size ?? DESK.viewport)
     await page.goto(cfg.url + s.path, { waitUntil: 'load' }); await page.waitForTimeout(cfg.settle ?? 3500)
     if (s.find || s.sel) {
       const y = await page.evaluate(([text, sel, off]) => {
