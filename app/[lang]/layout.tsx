@@ -7,7 +7,6 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { Backdrop, Motion, Toasts } from '@/components/Chrome'
-import ReviewPicker from '@/components/ReviewPicker'
 import { getDict } from '@/lib/content/site'
 import { isLang, locales, SITE, type Lang } from '@/lib/i18n'
 import { JsonLd, siteGraph } from '@/lib/seo'
@@ -52,7 +51,6 @@ export default async function Layout({ children, params }: { children: React.Rea
         <Footer lang={lang} t={t} />
         <Toasts lang={lang} words={{ es: t.toast.es, en: t.toast.en, prefer: t.toast.prefer, change: t.toast.change }} />
         <Motion />
-        {process.env.VERCEL_ENV !== 'production' && <ReviewPicker />}
         <Analytics />
         <SpeedInsights />
       </body>

@@ -1,19 +1,13 @@
 import { googleProfile, reviews } from '@/lib/data'
 import type { Lang } from '@/lib/i18n'
-import { Chevron } from './bits'
+import Link from 'next/link'
+import { Out } from './bits'
+import { href } from '@/lib/i18n'
 import { MIN_REVIEWS } from '@/lib/google'
 
-// which review spots ship on the live site; previews render every spot and ReviewPicker switches them
-export const LIVE: string[] = ['feat', 'chip', 'top', 'card'] // Gus, Dec 14
-const preview = process.env.VERCEL_ENV !== 'production'
-export function Opt({ k, children }: { k: string; children: React.ReactNode }) {
-  if (!preview) return LIVE.includes(k) ? <>{children}</> : null
-  return <div data-rv={k} style={{ display: 'contents' }}>{children}</div>
-}
-
 const W = {
-  en: { google: 'Google review', on: 'on Google', n: (c: number) => `${c} review${c === 1 ? '' : 's'}`, see: 'See it on Google', orig: '', stars: '5 out of 5 stars' },
-  es: { google: 'Reseña en Google', on: 'en Google', n: (c: number) => `${c} reseña${c === 1 ? '' : 's'}`, see: 'Verla en Google', orig: 'Escrita en inglés', stars: '5 de 5 estrellas' },
+  en: { google: 'Google review', on: 'on Google', n: (c: number) => `${c} review${c === 1 ? '' : 's'}`, see: 'See it on Google', orig: '', stars: '5 out of 5 stars', work: 'See his case study' },
+  es: { google: 'Reseña en Google', on: 'en Google', n: (c: number) => `${c} reseña${c === 1 ? '' : 's'}`, see: 'Verla en Google', orig: 'Escrita en inglés', stars: '5 de 5 estrellas', work: 'Ver su caso de estudio' },
 }
 const R = reviews.vazquez
 
@@ -43,7 +37,7 @@ export function ReviewMini({ lang, cls }: { lang: Lang; cls?: string }) {
     <figure className={'rv-mini' + (cls ? ' ' + cls : '')} lang="en">
       <div className="rv-top"><GoogleG /><Stars label={w.stars} /></div>
       <blockquote>&ldquo;{R.short}&rdquo;</blockquote>
-      <figcaption lang={lang}><b>{R.name}</b> · <a href={googleProfile} target="_blank" rel="noopener noreferrer">{w.google}</a></figcaption>
+      <figcaption lang={lang}><b>{R.name}</b> · <a href={googleProfile} target="_blank" rel="noopener noreferrer">{w.google}<Out /></a></figcaption>
     </figure>
   )
 }
@@ -60,7 +54,7 @@ export function ReviewCard({ lang, reveal, cls }: { lang: Lang; reveal?: boolean
       </div>
       <Stars label={w.stars} />
       <blockquote lang="en">{a}<span className="g">{R.hi}</span>{b}</blockquote>
-      <figcaption className="rv-foot"><span>{w.orig}</span><a className="lnk" href={googleProfile} target="_blank" rel="noopener noreferrer">{w.see}</a></figcaption>
+      <figcaption className="rv-foot"><span>{w.orig}</span><a className="lnk" href={googleProfile} target="_blank" rel="noopener noreferrer">{w.see}<Out /></a></figcaption>
     </figure>
   )
 }
@@ -68,8 +62,8 @@ export function ReviewCard({ lang, reveal, cls }: { lang: Lang; reveal?: boolean
 /** the rating and count Google shows, as a hero chip; it grows on its own as reviews come in */
 export function RatingChip({ lang, r }: { lang: Lang; r: { rating: number; count: number } }) {
   const w = W[lang]
-  if (!preview && r.count < MIN_REVIEWS) return null
-  return <a className="sch rv-chip" href={googleProfile} target="_blank" rel="noopener noreferrer"><GoogleG /><b>{r.rating.toFixed(1)}</b><Stars />{w.n(r.count)} {w.on}</a>
+  if (r.count < MIN_REVIEWS) return null
+  return <a className="sch rv-chip" href={googleProfile} target="_blank" rel="noopener noreferrer"><GoogleG /><b>{r.rating.toFixed(1)}</b><Stars />{w.n(r.count)} {w.on}<Out /></a>
 }
 
 /** a slim review row for home: the rating, then one line of his in his words; much shorter than ReviewBand */
@@ -77,24 +71,9 @@ export function ReviewStrip({ lang, r }: { lang: Lang; r: { rating: number; coun
   const w = W[lang]
   return (
     <figure className="rv-strip" data-reveal>
-      <a className="rv-tally" href={googleProfile} target="_blank" rel="noopener noreferrer"><GoogleG /><b>{r.rating.toFixed(1)}</b><Stars label={w.stars} /><span>{w.n(r.count)} {w.on}</span></a>
+      <a className="rv-tally" href={googleProfile} target="_blank" rel="noopener noreferrer"><GoogleG /><b>{r.rating.toFixed(1)}</b><Stars label={w.stars} /><span>{w.n(r.count)} {w.on}<Out /></span></a>
       <blockquote lang="en">&ldquo;{R.mid}&rdquo;</blockquote>
-      <figcaption><span className="rv-av" aria-hidden="true">{R.name[0]}</span><span><b>{R.name}</b><small>{R.role[lang]}</small></span></figcaption>
+      <figcaption><span className="rv-av" aria-hidden="true">{R.name[0]}</span><span><b>{R.name}</b><small>{R.role[lang]}</small></span><Link className="lnk rv-cs" href={href(lang, R.work)}>{w.work}</Link></figcaption>
     </figure>
-  )
-}
-
-/** a section of its own: the rating on the left, the review on the right */
-export function ReviewBand({ lang, r }: { lang: Lang; r: { rating: number; count: number } }) {
-  const w = W[lang]
-  return (
-    <div className="rv-band" data-reveal>
-      <a className="rv-sum" href={googleProfile} target="_blank" rel="noopener noreferrer">
-        <span className="rv-n">{r.rating.toFixed(1)}</span>
-        <Stars label={w.stars} />
-        <span><GoogleG />{w.n(r.count)} {w.on}<Chevron className="chv" /></span>
-      </a>
-      <ReviewCard lang={lang} />
-    </div>
   )
 }

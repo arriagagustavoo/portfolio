@@ -1204,17 +1204,12 @@ html:lang(es) .cardp .cl-h{font-size:2.25rem;white-space:normal}
 .rv-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem 1rem;margin-top:1.125rem;font-size:0.875rem;color:var(--fg-3)}
 .rv-chip b{font-family:var(--body);font-weight:800}
 .rv-chip .rv-stars{font-size:0.8125rem}
-.rv-band{display:flex;flex-wrap:wrap;gap:1.5rem clamp(1.5rem,4vw,3.5rem);align-items:center}
-.rv-sum{flex:1 1 13rem;display:grid;justify-items:start;gap:0.5rem;text-decoration:none;color:inherit}
-.rv-sum .rv-n{font-size:clamp(3.5rem,7vw,5.5rem);font-weight:850;letter-spacing:-.045em;line-height:.9}
-.rv-sum .rv-stars{font-size:1.5rem}
-.rv-sum > span:last-child{display:inline-flex;align-items:center;gap:0.5rem;font-family:var(--pixel);font-size:0.875rem;color:var(--fg-2)}
-.rv-sum .chv{width:1rem;height:1rem;color:var(--green-text);transition:translate .25s var(--ease-out)}
-.rv-sum:hover .chv{translate:0.25rem 0}
-.rv-band .rv-card{flex:999 1 26rem;margin:0 0 0 0.3125rem}
 @media (prefers-reduced-motion:no-preference){.sec.first:not(.cardp) .cs-top .rv-mini{animation:rise .7s var(--ease-out) .37s backwards}}
-/* the slim review row on home (Gus, Dec 14: the full section was too big for one review) */
-.rv-sec{padding-block:clamp(0.75rem,0.4rem + 1vw,1.75rem)}
+/* the slim review row on home, right after the hero (Gus, Dec 14: the full section was too big for one review) */
+.out{width:0.9em;height:0.9em;margin-left:0.3em;vertical-align:-0.05em;flex:none}
+.rv-strip figcaption{flex-wrap:wrap}.rv-strip .rv-cs{margin-left:auto;font-size:0.875rem}
+/* the estimate link beside another button: quiet text, not a second button (Gus, Dec 14) */
+.rv-sec{padding-block:clamp(0.75rem,0.4rem + 1vw,1.75rem) clamp(1.5rem,1rem + 1.5vw,2.75rem)}
 .rv-strip{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"t q" "t c";gap:0.625rem clamp(1.25rem,3vw,2.5rem);align-items:center;padding:clamp(1rem,2vw,1.375rem) clamp(1.125rem,2.5vw,1.75rem);background:var(--card);box-shadow:inset 0 1px 0 var(--edge),0 1px 2px var(--shade);clip-path:var(--slant-s)}
 .rv-tally{grid-area:t;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0.375rem 0.5rem;padding-right:clamp(1.25rem,3vw,2.5rem);border-right:1px solid var(--hair);text-decoration:none;color:inherit}
 .rv-tally b{font-size:clamp(2rem,3.4vw,2.75rem);font-weight:850;letter-spacing:-.04em;line-height:1}
@@ -1240,9 +1235,7 @@ html:lang(es) .cardp .cl-h{font-size:2.25rem;white-space:normal}
 /* case study: his review in the hero when it sits beside the gallery, under the clip when the page stacks (Gus, Dec 14) */
 @media (max-width:52rem){.rv-wide{display:none}}
 @media (min-width:52.01rem){.rv-narrow{display:none}}
-/* preview only: Gus's options bar sets data-rvspot / data-rvlook / data-rvclose / data-est on <html> */
-html[data-rvspot]:not([data-rvspot="hero"]) [data-rv="strip-hero"],html[data-rvspot]:not([data-rvspot="steps"]) [data-rv="strip-steps"],html[data-rvspot]:not([data-rvspot="feat"]) [data-rv="strip-feat"],html[data-rvlook="strip"] [data-rvs="section"],html[data-rvlook="section"] [data-rvs="strip"],html[data-rvclose="off"] [data-rv="close-chip"],html[data-rvclose]:not([data-rvclose="side"]) [data-rv="close-side"]{display:none!important}
-html[data-est="link"] .btn.est-q{background:none;clip-path:none;padding-inline:0.25rem;color:var(--fg);font-weight:650;text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:2px;text-underline-offset:5px}
-html[data-est="link"] .btn.est-q:hover{color:var(--green-text)}
-@media (max-width:30rem){html[data-est="link"] .btn.est-q{padding-inline:0;font-size:0.9375rem}html[data-est="link"] .cs-cta{column-gap:1.25rem}html[data-est="link"] .cs-cta .btn:not(.est-q){padding-inline:1.25rem}} /* phones: the button and the link share one row */
+.btn.est-q{background:none;clip-path:none;padding-inline:0.25rem;color:var(--fg);font-weight:650;text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:2px;text-underline-offset:5px}
+.btn.est-q:hover{color:var(--green-text);background:none}
+@media (max-width:30rem){.btn.est-q{padding-inline:0;font-size:0.9375rem}.cs-cta{column-gap:1.25rem}.cs-cta .btn:not(.est-q){padding-inline:1.25rem}} /* phones: the button and the link share one row */
 .rv-stars svg{color:inherit}

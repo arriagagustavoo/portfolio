@@ -32,6 +32,15 @@ export function Chips({ names, big }: { names: readonly string[]; big?: boolean 
   )
 }
 
+/** the out-link mark beside links that leave the site (Google reviews), so they read as clickable (Gus, Dec 14) */
+export function Out() {
+  return (
+    <svg className="out" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+    </svg>
+  )
+}
+
 /** the one drawn arrow (same stroke as the icon set), for rows that lead somewhere. Never tacked onto buttons */
 export function Chevron({ dir = 'right', className = 'arw' }: { dir?: 'right' | 'left'; className?: string }) {
   return (

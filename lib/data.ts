@@ -50,6 +50,14 @@ export const projects: Project[] = [
     skills: ['Figma', 'Next.js', 'TypeScript', 'React', 'CSS', 'PostgreSQL', 'Playwright'],
     shots: [...['hero', 'banner', 'book', 'reviews', 'works', 'poem', 'reflection', 'music', 'story', 'letter'].map(f => VZ(f)), VZ('english', false)],
   },
+  // Fadeaway second on Work (Gus, Dec 14: it sat too low); Featured skips examples, so home doesn't change
+  {
+    // live: the deployed demo (also served at fadeaway-starter.vercel.app)
+    slug: 'fadeaway', key: 'fadeaway', title: 'Fadeaway', kind: 'websites', url: 'starter.arriagagustavoo.com', example: true, card: fa('card'), live: 'https://starter.arriagagustavoo.com',
+    cardSkills: ['Figma', 'Next.js', 'TypeScript', 'React'],
+    skills: ['Figma', 'Next.js', 'TypeScript', 'React', 'CSS', 'Playwright'],
+    shots: [FA('hero', true), FA('tidy', true), FA('panel'), FA('hours', true), FA('barbers'), FA('picked', true), FA('reviews', true), FA('review-open'), FA('about'), FA('faq'), FA('contact', true)],
+  },
   {
     slug: 'client-portal', key: 'clientportal', title: 'Client Portal', kind: 'software', url: 'arriagagustavoo.com/work/client-portal',
     cardSkills: ['Next.js', 'TypeScript', 'React', 'Supabase'],
@@ -73,13 +81,6 @@ export const projects: Project[] = [
     skills: ['React', 'Vite', 'Express', 'Node.js', 'MongoDB', 'JWT', 'JavaScript', 'GitHub', 'npm'],
     shots: ['Login', 'Register', 'Unauthorized', 'User-Dashboard', 'User-Join', 'User-Status', 'User-History', 'User-Feedback', 'Admin-Dashboard', 'Admin-QueueManagement', 'Admin-QueueManagementEdit',
       'Admin-ServiceManagement', 'Admin-ServiceManagementCreate', 'Admin-ServiceManagementEdit', 'Admin-Reports', 'Admin-ReportsCSV', 'Admin-ReportsPDF', 'Admin-Feedback'].map(f => W(qs(f))),
-  },
-  {
-    // live: the deployed demo (also served at fadeaway-starter.vercel.app)
-    slug: 'fadeaway', key: 'fadeaway', title: 'Fadeaway', kind: 'websites', url: 'starter.arriagagustavoo.com', example: true, card: fa('card'), live: 'https://starter.arriagagustavoo.com',
-    cardSkills: ['Figma', 'Next.js', 'TypeScript', 'React'],
-    skills: ['Figma', 'Next.js', 'TypeScript', 'React', 'CSS', 'Playwright'],
-    shots: [FA('hero', true), FA('tidy', true), FA('panel'), FA('hours', true), FA('barbers'), FA('picked', true), FA('reviews', true), FA('review-open'), FA('about'), FA('faq'), FA('contact', true)],
   },
 ]
 
@@ -120,6 +121,7 @@ export const reviews = {
     text: 'It was nice working with Gustavo Arriaga, website designer. He did an excellent job on my website, he listened to my needs as a consultant and writer. Gustavo pays close attention to the details, built it user friendly and visiting the website is a great experience. You can find all the information my readers need and at the same time showcases my artistic and literary work. Gustavo did better than I expected and added features that gave my site a sophisticated and modern edge.',
     short: 'Gustavo did better than I expected and added features that gave my site a sophisticated and modern edge.',
     hi: 'Gustavo did better than I expected',
+    work: '/work/vazquez', // the review row links to the case study of the site it's about
     mid: 'He did an excellent job on my website, he listened to my needs as a consultant and writer.', // a second line, so the strip and Featured don't repeat each other
   },
 }

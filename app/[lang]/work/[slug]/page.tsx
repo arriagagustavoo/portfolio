@@ -4,7 +4,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Chevron, Chips } from '@/components/bits'
 import { Clip, Gallery } from '@/components/Work'
-import { Opt, ReviewCard, ReviewMini } from '@/components/Reviews'
+import { ReviewCard, ReviewMini } from '@/components/Reviews'
 import { getDict } from '@/lib/content/site'
 import { href, locales, SITE, type Lang } from '@/lib/i18n'
 import { lead, projects } from '@/lib/data'
@@ -73,7 +73,7 @@ export default async function Case({ params }: P) {
               {!p.live && !p.example && <Link className="btn" href={href(lang, '/contact')}>{c.ctaBtn}</Link>}
               {(p.example || p.client) && <Link className="btn ghost est-q" href={href(lang, '/') + '#estimate'} data-ev="Estimate link clicked" data-ev-from="case study">{t.nav.estimate}</Link>}
             </div>
-            {p.key === 'vazquez' && <Opt k="top"><ReviewMini lang={lang} cls="rv-wide" /></Opt>}
+            {p.key === 'vazquez' && <ReviewMini lang={lang} cls="rv-wide" />}
           </div>
           <div>
             <Gallery vt={'shot-' + p.slug} shots={order.map(i => ({ ...p.shots[i], alt: alts[i] ?? p.title }))} url={p.url} doc={p.doc} title={p.title} w={{ more: c.more, shot: c.shot, close: c.close, screens: c.screens, groups: c.groups, phone: c.phone, prev: c.prev, next: c.next, expand: c.expand, all: c.viewAll, one: c.oneByOne, desk: c.desk, phoneTab: c.phoneTab }} />
@@ -84,7 +84,7 @@ export default async function Case({ params }: P) {
 
       <section className="wrap sec" style={{ paddingTop: 0 }}>
         {p.clip && <Clip src={p.clip} poster={p.shots[lead[p.key]].src} url={p.url} label={alts[lead[p.key]]} caption={lang === 'es' ? 'Lo primero que ve un visitante' : 'The first thing a visitor sees'} words={lang === 'es' ? { play: 'Reproducir', pause: 'Pausar' } : { play: 'Play', pause: 'Pause' }} />}
-        {p.key === 'vazquez' && <Opt k="card"><ReviewCard lang={lang} reveal cls="rv-narrow" /></Opt>}
+        {p.key === 'vazquez' && <ReviewCard lang={lang} reveal cls="rv-narrow" />}
         {it.summary[1] && <div className="chap" data-reveal><h2>{lang === 'es' ? 'En resumen' : 'The short version'}</h2><div><p>{it.summary[1]}</p></div></div>}
         <div className="chap" data-reveal><h2>{first.heading}</h2><div><p>{first.body}</p>{first.points && <ul className="chk">{first.points.map(x => <li key={x}>{x}</li>)}</ul>}</div></div>
         {it.linked && (
