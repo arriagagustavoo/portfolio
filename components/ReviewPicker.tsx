@@ -12,11 +12,12 @@ export default function ReviewPicker() {
     s.src = '/dev/gus-options-bar.js'
     s.onload = () => (window as unknown as { GusBar: Bar }).GusBar({
       title: 'arriagagustavoo', label: 'Client reviews', logo: '/dev/gus-logo.svg', store: 'portfolio-reviews',
-      hint: 'Try where the Google review goes.', intro: 'Alfonso’s Google review, in a few spots. The stars chip turns on by itself on the live site from 5 reviews.',
+      hint: 'Try the review section and the estimate link.', intro: 'Already set (your Dec 14 picks): his quote under his slide, the stars chip in the hero, and on the case study his review in the hero on desktop and under the clip on phones.',
       groups: [
-        { key: 'rvhome', section: 'Home', label: 'His quote', options: [['feat', 'Under his slide in Featured work'], ['band', 'A review section after Featured work'], ['cta', 'By the closing form'], ['none', 'Nowhere on home']] },
-        { key: 'rvchip', label: 'Google stars chip in the hero', options: [['off', 'Off until 5 reviews'], ['on', 'On (shows 5.0, 2 reviews today)']] },
-        { key: 'rvcase', section: 'Case study', label: 'His review', options: [['card', 'Full review under the clip'], ['end', 'Full review before the closing button'], ['top', 'Short quote under the buttons'], ['none', 'None']] },
+        { key: 'rvspot', section: 'Home review section', label: 'Where', options: [['hero', 'Right after the hero'], ['steps', 'After Design, Build, Ship'], ['feat', 'After Featured work'], ['off', 'None']] },
+        { key: 'rvlook', label: 'Size', options: [['strip', 'Slim row: stars and one line of his'], ['section', 'Full section (the big one)']] },
+        { key: 'rvclose', section: 'Closing section', label: 'Review', options: [['chip', 'Stars above “Let’s build.”'], ['side', 'Stars above, his quote at the side (wide screens)'], ['off', 'None']] },
+        { key: 'est', section: 'Everywhere', label: '“Get my free estimate” next to another button', options: [['link', 'Quiet text link'], ['btn', 'Gray button (now)']] },
       ],
     })
     document.body.append(s)

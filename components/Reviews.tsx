@@ -4,7 +4,7 @@ import { Chevron } from './bits'
 import { MIN_REVIEWS } from '@/lib/google'
 
 // which review spots ship on the live site; previews render every spot and ReviewPicker switches them
-export const LIVE: string[] = []
+export const LIVE: string[] = ['feat', 'chip', 'top', 'card'] // Gus, Dec 14
 const preview = process.env.VERCEL_ENV !== 'production'
 export function Opt({ k, children }: { k: string; children: React.ReactNode }) {
   if (!preview) return LIVE.includes(k) ? <>{children}</> : null
@@ -37,10 +37,10 @@ export function GoogleG() {
 }
 
 /** the review's key line, small: under a project or beside a call to action */
-export function ReviewMini({ lang }: { lang: Lang }) {
+export function ReviewMini({ lang, cls }: { lang: Lang; cls?: string }) {
   const w = W[lang]
   return (
-    <figure className="rv-mini" lang="en">
+    <figure className={'rv-mini' + (cls ? ' ' + cls : '')} lang="en">
       <div className="rv-top"><GoogleG /><Stars label={w.stars} /></div>
       <blockquote>&ldquo;{R.short}&rdquo;</blockquote>
       <figcaption lang={lang}><b>{R.name}</b> · <a href={googleProfile} target="_blank" rel="noopener noreferrer">{w.google}</a></figcaption>
@@ -49,10 +49,10 @@ export function ReviewMini({ lang }: { lang: Lang }) {
 }
 
 /** the whole review, word for word, the way Google shows it */
-export function ReviewCard({ lang, reveal }: { lang: Lang; reveal?: boolean }) {
+export function ReviewCard({ lang, reveal, cls }: { lang: Lang; reveal?: boolean; cls?: string }) {
   const w = W[lang], [a, b] = R.text.split(R.hi)
   return (
-    <figure className="rv-card" data-reveal={reveal ? '' : undefined}>
+    <figure className={'rv-card' + (cls ? ' ' + cls : '')} data-reveal={reveal ? '' : undefined}>
       <div className="rv-head">
         <span className="rv-av" aria-hidden="true">{R.name[0]}</span>
         <span><b>{R.name}</b><small>{R.role[lang]}</small></span>
@@ -70,6 +70,18 @@ export function RatingChip({ lang, r }: { lang: Lang; r: { rating: number; count
   const w = W[lang]
   if (!preview && r.count < MIN_REVIEWS) return null
   return <a className="sch rv-chip" href={googleProfile} target="_blank" rel="noopener noreferrer"><GoogleG /><b>{r.rating.toFixed(1)}</b><Stars />{w.n(r.count)} {w.on}</a>
+}
+
+/** a slim review row for home: the rating, then one line of his in his words; much shorter than ReviewBand */
+export function ReviewStrip({ lang, r }: { lang: Lang; r: { rating: number; count: number } }) {
+  const w = W[lang]
+  return (
+    <figure className="rv-strip" data-reveal>
+      <a className="rv-tally" href={googleProfile} target="_blank" rel="noopener noreferrer"><GoogleG /><b>{r.rating.toFixed(1)}</b><Stars label={w.stars} /><span>{w.n(r.count)} {w.on}</span></a>
+      <blockquote lang="en">&ldquo;{R.mid}&rdquo;</blockquote>
+      <figcaption><span className="rv-av" aria-hidden="true">{R.name[0]}</span><span><b>{R.name}</b><small>{R.role[lang]}</small></span></figcaption>
+    </figure>
+  )
 }
 
 /** a section of its own: the rating on the left, the review on the right */

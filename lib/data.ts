@@ -120,5 +120,6 @@ export const reviews = {
     text: 'It was nice working with Gustavo Arriaga, website designer. He did an excellent job on my website, he listened to my needs as a consultant and writer. Gustavo pays close attention to the details, built it user friendly and visiting the website is a great experience. You can find all the information my readers need and at the same time showcases my artistic and literary work. Gustavo did better than I expected and added features that gave my site a sophisticated and modern edge.',
     short: 'Gustavo did better than I expected and added features that gave my site a sophisticated and modern edge.',
     hi: 'Gustavo did better than I expected',
+    mid: 'He did an excellent job on my website, he listened to my needs as a consultant and writer.', // a second line, so the strip and Featured don't repeat each other
   },
 }

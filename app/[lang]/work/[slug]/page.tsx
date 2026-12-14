@@ -46,6 +46,7 @@ export default async function Case({ params }: P) {
   const order = [...top, ...p.shots.map((_, i) => i).filter(i => !top.includes(i))]
   const linked = LINKED[p.key].map(i => p.shots[i])
   const roleText = p.key === 'queuesmart' ? (lang === 'es' ? 'El lado de administración, en un equipo de cuatro' : 'The admin side, in a team of four') : (lang === 'es' ? 'Diseño y código, yo solo' : 'Design and code, solo')
+  const langs = { clientportal: lang === 'es' ? 'Inglés y español' : 'English and Spanish', vazquez: lang === 'es' ? 'Español e inglés' : 'Spanish and English' }[p.key as string]
   const typeText = { clientportal: lang === 'es' ? 'Mi propio software, de uso diario' : 'My own software, used every day', documents: lang === 'es' ? 'Documentos para mi negocio' : 'Documents for my business', queuesmart: lang === 'es' ? 'Proyecto de curso, UH' : 'Coursework, UH', fadeaway: lang === 'es' ? 'Ejemplo del paquete Starter' : 'Example site, Starter package', vazquez: lang === 'es' ? 'Trabajo de cliente, sitio de autor' : 'Client work, author website' }[p.key]
   const [first, ...rest] = it.sections
   return (
@@ -60,18 +61,19 @@ export default async function Case({ params }: P) {
             <h1 className="h1">{p.title}</h1>
             <p className="cs-sum">{it.summary[0]}</p>
             <dl className="meta">
-              <div><dt>{c.role}</dt><dd>{roleText}</dd></div>
+              {/* Role only where it isn't "design and code, solo" (Gus, Dec 14) */}
+              {p.school && <div><dt>{c.role}</dt><dd>{roleText}</dd></div>}
               <div><dt>{c.type}</dt><dd>{typeText}</dd></div>
-              {p.key === 'clientportal' && <div><dt>{c.languages}</dt><dd>{lang === 'es' ? 'Inglés y español' : 'English and Spanish'}</dd></div>}
+              {langs && <div><dt>{c.languages}</dt><dd>{langs}</dd></div>}
             </dl>
             <Chips names={p.skills} />
             {/* the demo is the one green button when there is one; messaging and the estimate step back to text links */}
             <div className="cs-cta">
               {p.live && <a className="btn" href={p.live} target="_blank" rel="noopener" data-ev="Live demo opened" data-ev-project={p.slug}>{p.client ? (lang === 'es' ? 'Visita el sitio' : 'Visit the site') : lang === 'es' ? 'Ve el demo en vivo' : 'Check out the live demo'}<Chevron className="chv" /></a>}
               {!p.live && !p.example && <Link className="btn" href={href(lang, '/contact')}>{c.ctaBtn}</Link>}
-              {(p.example || p.client) && <Link className="btn ghost" href={href(lang, '/') + '#estimate'} data-ev="Estimate link clicked" data-ev-from="case study">{t.nav.estimate}</Link>}
+              {(p.example || p.client) && <Link className="btn ghost est-q" href={href(lang, '/') + '#estimate'} data-ev="Estimate link clicked" data-ev-from="case study">{t.nav.estimate}</Link>}
             </div>
-            {p.key === 'vazquez' && <Opt k="top"><ReviewMini lang={lang} /></Opt>}
+            {p.key === 'vazquez' && <Opt k="top"><ReviewMini lang={lang} cls="rv-wide" /></Opt>}
           </div>
           <div>
             <Gallery vt={'shot-' + p.slug} shots={order.map(i => ({ ...p.shots[i], alt: alts[i] ?? p.title }))} url={p.url} doc={p.doc} title={p.title} w={{ more: c.more, shot: c.shot, close: c.close, screens: c.screens, groups: c.groups, phone: c.phone, prev: c.prev, next: c.next, expand: c.expand, all: c.viewAll, one: c.oneByOne, desk: c.desk, phoneTab: c.phoneTab }} />
@@ -82,7 +84,7 @@ export default async function Case({ params }: P) {
 
       <section className="wrap sec" style={{ paddingTop: 0 }}>
         {p.clip && <Clip src={p.clip} poster={p.shots[lead[p.key]].src} url={p.url} label={alts[lead[p.key]]} caption={lang === 'es' ? 'Lo primero que ve un visitante' : 'The first thing a visitor sees'} words={lang === 'es' ? { play: 'Reproducir', pause: 'Pausar' } : { play: 'Play', pause: 'Pause' }} />}
-        {p.key === 'vazquez' && <Opt k="card"><ReviewCard lang={lang} reveal /></Opt>}
+        {p.key === 'vazquez' && <Opt k="card"><ReviewCard lang={lang} reveal cls="rv-narrow" /></Opt>}
         {it.summary[1] && <div className="chap" data-reveal><h2>{lang === 'es' ? 'En resumen' : 'The short version'}</h2><div><p>{it.summary[1]}</p></div></div>}
         <div className="chap" data-reveal><h2>{first.heading}</h2><div><p>{first.body}</p>{first.points && <ul className="chk">{first.points.map(x => <li key={x}>{x}</li>)}</ul>}</div></div>
         {it.linked && (
@@ -103,7 +105,6 @@ export default async function Case({ params }: P) {
           <div className="chap" key={s.heading} data-reveal><h2>{s.heading}</h2><div><p>{s.body}</p>{s.points && <ul className="chk">{s.points.map(x => <li key={x}>{x}</li>)}</ul>}</div></div>
         ))}
         {p.repo && <p className="note"><a className="lnk" href={p.repo} target="_blank" rel="noopener noreferrer">GitHub</a></p>}
-        {p.key === 'vazquez' && <Opt k="end"><ReviewCard lang={lang} reveal /></Opt>}
         <div className="acts end" data-reveal><span className="lede" style={{ margin: 0 }}>{c.cta}</span><Link className="btn" href={href(lang, '/contact')}>{c.ctaBtn}</Link></div>
         <nav className="pn" data-reveal aria-label={c.all}>
           <Link className="pn-p" href={href(lang, '/work/' + prev.slug)} rel="prev"><span>{c.prev}</span><b>{prev.title}</b></Link>

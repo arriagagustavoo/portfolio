@@ -42,7 +42,7 @@ export function QuickForm({ t, estimateHref, toastSent }: { t: Dict['close']; es
       {!open ? (
         <div className="qz-btns">
           <button className="btn" type="button" aria-expanded={false} onClick={() => { resize(() => setOpen(true)); if (matchMedia('(pointer: fine)').matches) setTimeout(() => box.current?.querySelector<HTMLInputElement>('input[name=name]')?.focus(), 260) }}>{t.send}</button>
-          <Link className="btn ghost" href={estimateHref} data-ev="Estimate link clicked" data-ev-from="home close">{t.estimate}</Link>
+          <Link className="btn ghost est-q" href={estimateHref} data-ev="Estimate link clicked" data-ev-from="home close">{t.estimate}</Link>
         </div>
       ) : done ? (
         <div className="done swapin"><h3>{t.done.replace('{n}', done)}</h3><p>{t.doneText}</p></div>

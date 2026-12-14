@@ -8,7 +8,7 @@ import { ColePeek, CostumeCole } from '@/components/Cole'
 import { FeaturedStack } from '@/components/Work'
 import { QuickForm } from '@/components/Forms'
 import { Socials } from '@/components/Socials'
-import { Opt, RatingChip, ReviewBand, ReviewMini } from '@/components/Reviews'
+import { Opt, RatingChip, ReviewBand, ReviewMini, ReviewStrip } from '@/components/Reviews'
 import { googleRating } from '@/lib/google'
 import { getDict } from '@/lib/content/site'
 import { href, swapLang, type Lang } from '@/lib/i18n'
@@ -24,6 +24,8 @@ export default async function Home({ params }: P) {
   const t = getDict(lang)
   // client work and my own software; examples (Fadeaway) and coursework stay on Work
   const r = await googleRating()
+  // preview only: the review section in three spots and two sizes, switched from Gus's options bar
+  const rv = (spot: string) => <Opt k={'strip-' + spot}><section className="wrap sec rv-sec" aria-label={lang === 'es' ? 'Reseñas' : 'Reviews'}><div data-rvs="strip"><ReviewStrip lang={lang} r={r} /></div><div data-rvs="section"><ReviewBand lang={lang} r={r} /></div></section></Opt>
   const work = projects.filter(p => !p.example && !p.school).map(p => ({
     title: p.title, url: p.url, href: href(lang, '/work/' + p.slug), doc: p.doc,
     review: p.key === 'vazquez' ? <Opt k="feat"><ReviewMini lang={lang} /></Opt> : undefined,
@@ -58,6 +60,7 @@ export default async function Home({ params }: P) {
         <div className="devlink"><Link href={href(lang, '/dev')}>{t.hero.dev}</Link></div>
       </section>
 
+      {rv('hero')}
       <section className="wrap sec steps-sec" aria-label={t.steps.map(s => s.word).join(', ')}>
         <div className="steps cols">
           {t.steps.map((s, k) => (
@@ -70,13 +73,14 @@ export default async function Home({ params }: P) {
         </div>
       </section>
 
+      {rv('steps')}
       <section className="wrap sec" aria-labelledby="featured">
         <div data-reveal="depth">
           <FeaturedStack head={<h2 className="h2" id="featured">{t.featured.title}</h2>} items={work} words={{ read: t.featured.read, seeAll: t.featured.seeAll, seeAllHref: href(lang, '/work'), hint: t.featured.hint, prev: t.caseStudy.prev, next: t.caseStudy.next, open: t.card.open }} />
         </div>
       </section>
 
-      <Opt k="band"><section className="wrap sec" aria-label={lang === 'es' ? 'Reseñas' : 'Reviews'}><ReviewBand lang={lang} r={r} /></section></Opt>
+      {rv('feat')}
 
       <section className="wrap sec" aria-labelledby="pricing">
         <div className="sec-h" data-reveal>
@@ -112,7 +116,9 @@ export default async function Home({ params }: P) {
 
       <section className="wrap sec close" aria-labelledby="build">
         <div className="cl3-h" data-reveal>
-          <div><div className="cl-lock"><Mark className="bm lock" /><h2 className="cl-h gl" id="build">{t.close.title}</h2></div><p className="cl-p">{t.close.text}</p><Opt k="cta"><ReviewMini lang={lang} /></Opt></div>
+          <Opt k="close-chip"><div className="rv-closechip"><RatingChip lang={lang} r={r} /></div></Opt>
+          <Opt k="close-side"><ReviewMini lang={lang} cls="rv-side" /></Opt>
+          <div><div className="cl-lock"><Mark className="bm lock" /><h2 className="cl-h gl" id="build">{t.close.title}</h2></div><p className="cl-p">{t.close.text}</p></div>
           <QuickForm t={t.close} estimateHref={href(lang, '/') + '#estimate'} toastSent={t.toast.sent} />
         </div>
         <div className="pk close-pk"><ColePeek center say={lang === 'es' ? '¡hola!' : 'hey!'} /><Socials t={t} /></div>
