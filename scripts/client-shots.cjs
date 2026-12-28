@@ -10,13 +10,14 @@ const [slug, only] = process.argv.slice(2)
 const cfg = require(`./shots/${slug}.cjs`)
 const root = path.join(__dirname, '..', 'public'), out = path.join(root, 'images/projects', slug)
 fs.mkdirSync(out, { recursive: true })
-const DESK = { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1.5 }
+// `desk` in a shot list changes the window (TEF is 16:9: at 16:10 its hero card covers the headline's end)
+const DESK = { viewport: cfg.desk ?? { width: 1440, height: 900 }, deviceScaleFactor: 1.5 }
 // 798 tall: the gallery's iphone frame draws the status bar above it
 const PHONE = { viewport: { width: 393, height: 798 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true }
 
 async function open(browser, size, extra) {
-  const ctx = await browser.newContext({ ...size, locale: cfg.locale, ...extra })
-  await ctx.route(/_vercel\//, r => r.abort()) // never count our visits in the client's analytics
+  const ctx = await browser.newContext({ ...size, locale: cfg.locale, storageState: cfg.state, ...extra })
+  await ctx.route(cfg.block ?? /_vercel\/|relay-|googletagmanager|google-analytics|posthog/, r => r.abort()) // never count our visits in the client's analytics
   return ctx.newPage()
 }
 
@@ -45,8 +46,15 @@ async function shoot(browser, size, suffix) {
     }
     if (s.do) await s.do(page, !!suffix)
     await page.waitForTimeout(1800)
-    const png = await page.screenshot()
-    await sharp(png).webp({ quality: 82 }).toFile(path.join(out, s.name + suffix + '.webp'))
+    let png = await page.screenshot()
+    // a scrolled phone page can come back with a see-through strip where the browser's bar was: shoot it taller and cut that part off
+    if (suffix && !(await sharp(png).stats()).isOpaque) {
+      const extra = 70, { width, height } = PHONE.viewport
+      await page.setViewportSize({ width, height: height + extra }); await page.evaluate(n => window.scrollBy(0, -n), extra); await page.waitForTimeout(900)
+      png = await sharp(await page.screenshot()).extract({ left: 0, top: extra * 3, width: width * 3, height: height * 3 }).removeAlpha().png().toBuffer()
+      await page.setViewportSize(PHONE.viewport)
+    }
+    await sharp(png).flatten({ background: '#000' }).webp({ quality: 82 }).toFile(path.join(out, s.name + suffix + '.webp'))
     if (!suffix && !s.size && s.name === cfg.shots[0].name) for (const q of ['', '-es']) {
       await sharp(png).resize(1200, 630, { fit: 'cover', position: 'top' }).jpeg({ quality: 85 }).toFile(path.join(root, 'og', `work-${slug}${q}.jpg`))
     }
@@ -59,24 +67,25 @@ async function shoot(browser, size, suffix) {
 /** frames straight from the browser with their timestamps, so the clip stays sharp (Playwright's own recorder is blurry) */
 async function clip(browser) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'clip-')), frames = []
-  const page = await open(browser, { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 })
+  const page = await open(browser, { viewport: DESK.viewport, deviceScaleFactor: 1 })
   const cdp = await page.context().newCDPSession(page)
   cdp.on('Page.screencastFrame', f => {
     const file = path.join(tmp, `${String(frames.length).padStart(5, '0')}.jpg`)
     fs.writeFileSync(file, Buffer.from(f.data, 'base64')); frames.push([file, f.metadata.timestamp])
     cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {})
   })
-  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 1440, maxHeight: 900 })
+  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 1440, maxHeight: DESK.viewport.height })
   await page.goto(cfg.url + '/', { waitUntil: 'load' })
   await cfg.clip(page)
   await cdp.send('Page.stopScreencast')
   const start = frames.findIndex(([f]) => fs.statSync(f).size > 30000) // skip the blank frames before first paint
-  const use = frames.slice(Math.max(0, start))
+  const from = (frames[Math.max(0, start)]?.[1] ?? 0) + (cfg.clipFrom ?? 0) // clipFrom: seconds to drop from the front (a slow hero)
+  const use = frames.slice(Math.max(0, start)).filter(([, t]) => t >= from)
   const list = path.join(tmp, 'list.txt')
   fs.writeFileSync(list, use.map(([f, t], i) => `file '${f.replace(/\\/g, '/')}'\nduration ${Math.max(0.016, (use[i + 1]?.[1] ?? t + 1.2) - t).toFixed(3)}`).join('\n'))
   const ffmpeg = process.env.FFMPEG || path.join(os.homedir(), 'Freelance/content/reels/code/node_modules/@remotion', process.platform === 'win32' ? 'compositor-win32-x64-msvc/ffmpeg.exe' : 'compositor-darwin-arm64/ffmpeg')
   const mp4 = path.join(out, 'clip.mp4')
-  execFileSync(ffmpeg, ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-vf', 'scale=1280:800', '-r', '30', '-c:v', 'libx264', '-crf', '27', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', mp4])
+  execFileSync(ffmpeg, ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-vf', `scale=1280:${Math.round((1280 * DESK.viewport.height) / DESK.viewport.width / 2) * 2}`, '-r', '30', '-c:v', 'libx264', '-crf', String(cfg.crf ?? 27), '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', mp4], { cwd: path.dirname(ffmpeg) }) // its libraries sit beside it (macOS looks in the working folder)
   console.log('clip', use.length, 'frames,', (use[use.length - 1][1] - use[0][1]).toFixed(1), 's,', Math.round(fs.statSync(mp4).size / 1024), 'KB')
   fs.rmSync(tmp, { recursive: true, force: true })
   await page.context().close()

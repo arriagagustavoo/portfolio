@@ -4,12 +4,14 @@ const qs = (f: string) => `/images/projects/queuesmart/${f}.webp`
 const dc = (f: string) => `/images/projects/documents/${f}.jpg`
 const fa = (f: string) => `/images/projects/fadeaway/${f}.webp`
 const vz = (f: string) => `/images/projects/vazquez/${f}.webp`
+const tf = (f: string) => `/images/projects/tef-strength/${f}.webp`
+const te = (f: string) => `/images/projects/tef-editor/${f}.webp`
 
 /** phone: the same screen on a phone, drawn in an iphone frame beside the window. group: a tab in the full gallery */
 export type Shot = { src: string; w: number; h: number; phone?: string; group?: 'admin' | 'client' }
 export type Project = {
   slug: string
-  key: 'vazquez' | 'clientportal' | 'queuesmart' | 'documents' | 'fadeaway'
+  key: 'tef' | 'tefeditor' | 'vazquez' | 'clientportal' | 'queuesmart' | 'documents' | 'fadeaway'
   title: string
   kind: 'software' | 'design' | 'websites'
   url: string
@@ -27,6 +29,10 @@ export type Project = {
   school?: boolean
   /** a short silent recording of the site's signature moment, on the case study */
   clip?: string
+  /** another project of the same client: each case study links to the other */
+  pair?: string
+  /** on Work only, so one client doesn't take two of home's three Featured rows. TEF's editor: drop this when it becomes their portal */
+  workOnly?: boolean
   /** the live site, once it's deployed */
   live?: string
   shots: Shot[]
@@ -37,12 +43,23 @@ const W = (src: string): Shot => ({ src, w: 2560, h: 1240 })
 const FA = (f: string, phone?: boolean): Shot => ({ src: fa(f), w: 2160, h: 1350, ...(phone ? { phone: fa(f + '-phone') } : {}) })
 // client sites, shot by scripts/client-shots.cjs at 1440x900 (1.5x) and 393x798 (3x), same order as scripts/shots/<slug>.cjs
 const VZ = (f: string, phone = true): Shot => ({ src: vz(f), w: 2160, h: 1350, ...(phone ? { phone: vz(f + '-phone') } : {}) })
+// TEF is shot at 16:9 (1440x810): at 16:10 its hero card covers the end of the headline
+const TF = (f: string): Shot => ({ src: tf(f), w: 2160, h: 1215, phone: tf(f + '-phone') })
+// its editor, on a local copy with made-up changes (scripts/shots/tef-editor.cjs)
+const TE = (f: string, phone = true): Shot => ({ src: te(f), w: 2160, h: 1350, ...(phone ? { phone: te(f + '-phone') } : {}) })
 const D = (src: string): Shot => ({ src, w: 1275, h: 1650 })
 // the portal, shot on portal-test with made-up businesses at Gus's 27" (2048x1024 at 1.25x); the client side also on a phone
 const PA = (f: string): Shot => ({ src: cp('Admin-' + f), w: 2560, h: 1280, group: 'admin' })
 const PC = (f: string): Shot => ({ src: cp('Client-' + f), w: 2560, h: 1280, phone: cp('Client-' + f + '-phone'), group: 'client' })
 
 export const projects: Project[] = [
+  {
+    slug: 'tef-strength', key: 'tef', title: 'TEF Strength', kind: 'websites', url: 'tefstrength.com', client: true, card: tf('card'), pair: 'tef-editor',
+    live: 'https://tefstrength.com', clip: tf('clip').replace('.webp', '.mp4'),
+    cardSkills: ['Figma', 'Next.js', 'TypeScript', 'Supabase'],
+    skills: ['Figma', 'Next.js', 'TypeScript', 'React', 'CSS', 'Supabase', 'PostgreSQL', 'Zod', 'Playwright'],
+    shots: ['hero', 'machines', 'quality', 'pass', 'plans', 'brands', 'gymleco', 'floor', 'facility', 'reviews', 'about', 'faq'].map(TF),
+  },
   {
     slug: 'vazquez', key: 'vazquez', title: 'Alfonso Vázquez Guzmán', kind: 'websites', url: 'alfonsovazquezguzmanescritoryconsultor.com', client: true, card: vz('card'),
     live: 'https://alfonsovazquezguzmanescritoryconsultor.com', clip: vz('clip').replace('.webp', '.mp4'),
@@ -57,6 +74,13 @@ export const projects: Project[] = [
     cardSkills: ['Figma', 'Next.js', 'TypeScript', 'React'],
     skills: ['Figma', 'Next.js', 'TypeScript', 'React', 'CSS', 'Playwright'],
     shots: [FA('hero', true), FA('tidy', true), FA('panel'), FA('hours', true), FA('barbers'), FA('picked', true), FA('reviews', true), FA('review-open'), FA('about'), FA('faq'), FA('contact', true)],
+  },
+  {
+    // no address on the page: the editor's sign-in is for the gym only
+    slug: 'tef-editor', key: 'tefeditor', title: 'TEF Site Editor', kind: 'software', url: 'arriagagustavoo.com/work/tef-editor', client: true, workOnly: true, card: te('card'), pair: 'tef-strength',
+    cardSkills: ['Next.js', 'TypeScript', 'React', 'Supabase'],
+    skills: ['Figma', 'Next.js', 'TypeScript', 'React', 'Supabase', 'PostgreSQL', 'Zod', 'Playwright'],
+    shots: [TE('edit'), TE('home'), TE('phone', false), ...['facts', 'publish', 'changes', 'machines', 'photos', 'hours', 'merch'].map(f => TE(f))],
   },
   {
     slug: 'client-portal', key: 'clientportal', title: 'Client Portal', kind: 'software', url: 'arriagagustavoo.com/work/client-portal',
@@ -85,7 +109,7 @@ export const projects: Project[] = [
 ]
 
 /** the screenshot each project leads with (cards, the featured stack) */
-export const lead: Record<Project['key'], number> = { vazquez: 0, clientportal: 0, documents: 2, queuesmart: 8, fadeaway: 0 }
+export const lead: Record<Project['key'], number> = { tef: 0, tefeditor: 0, vazquez: 0, clientportal: 0, documents: 2, queuesmart: 8, fadeaway: 0 }
 
 // caps: which caption from legacy.json goes with each shot (-1 = the cover's caption, other numbers index the project's alts)
 export const devProjects = [

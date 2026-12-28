@@ -207,6 +207,40 @@
      "Getting in touch is writing him a letter",
      "One switch for English"
     ]
+   },
+   "tef": {
+    "pitch": "A site for a 24/7 bodybuilding gym in southeast Houston. The machines come first.",
+    "description": "Client work: a gym website.",
+    "alts": [
+     "The home page: the gym, what just came in and a $15 day pass",
+     "Keep scrolling and the machines change one by one",
+     "Their slogan, with photos of the gym inside the letters",
+     "The day pass looks like a ticket, with the price on it",
+     "Memberships, with what the first 12 months cost",
+     "Every brand on the floor in one place",
+     "Each main brand has its own page, so people searching for it can find the gym",
+     "A normal day on the floor, in their own photos",
+     "The front desk, the restrooms and the cardio room",
+     "Their Google reviews, word for word",
+     "The gym's story, from one room to the warehouse",
+     "Every question in one place, sorted by topic"
+    ]
+   },
+   "tefeditor": {
+    "pitch": "An editor I built so TEF Strength can change its own website. They click on the page and type.",
+    "description": "Client work: a custom site editor.",
+    "alts": [
+     "Click on the page and type. It tells you if the words fit",
+     "The first screen: reminders, drafts and how the week is going",
+     "See it on a phone before it goes live",
+     "Change a price once and see every page it shows on",
+     "Everything about to go live, in one list",
+     "What's waiting and what went live. Nothing gets deleted",
+     "Add a machine or pick the one that just came in",
+     "Every photo and video on the site, and where each one is used",
+     "Regular hours, holidays and any day that's different",
+     "Merch, with a switch to show or hide each piece"
+    ]
    }
   },
   "caseStudy": {
@@ -461,6 +495,114 @@
        "body": "It went live on November 14, 2026, and I take care of it on a monthly plan. Since launch I've added his readers' video reviews, his corrections and the publisher's order link."
       }
      ]
+    },
+    "tef": {
+     "meta": {
+      "title": "TEF Strength | Gym website | Gustavo Arriaga",
+      "description": "A website for TEF Strength, a 24/7 bodybuilding gym in southeast Houston: machines that change as you scroll, a day pass and a page for each main brand."
+     },
+     "summary": [
+      "TEF Strength is a family-owned bodybuilding gym in southeast Houston, open 24/7 for members, with machines most gyms don't carry. On their old site the prices were hard to find and the Join button didn't work.",
+      "They wanted the machines up front, an easy way to try the gym or join, and to show up when someone looks for a gym nearby. So I designed and built them a new site, with an editor so they can change it themselves."
+     ],
+     "linked": {
+      "heading": "Every main brand gets its own page",
+      "body": "Lifters know these brands by name and search for them. So the machines page shows everything on the floor, and the five main brands each have a page with the machines TEF has and where they come from.",
+      "labels": [
+       "Every brand on the floor",
+       "The Gymleco page"
+      ]
+     },
+     "sections": [
+      {
+       "heading": "What they asked for",
+       "body": "Dark, modern and premium, with the machines as the reason to come in. They also wanted the rules to be clear: no re-entry on a day pass, no cancellation fee on monthly plans, and how to cancel easy to find."
+      },
+      {
+       "heading": "What's on the site",
+       "body": "Everything you'd ask before driving over there.",
+       "points": [
+        "A home page where the machines change one by one as you scroll",
+        "A page for each of the five main brands",
+        "A day pass with the steps to buy it and get in the door",
+        "Memberships side by side, with what the first 12 months cost",
+        "The floor, the facility, the hours, the gym's story and the merch",
+        "A careers page where people can apply for a job",
+        "Messages and applications that land in the gym's email"
+       ]
+      },
+      {
+       "heading": "How I designed it",
+       "body": "I started with seven directions that looked nothing alike, built as real pages. They got a link to play with the strongest ones and liked two the most, so the final site takes from both. Then I went through it section by section in the browser."
+      },
+      {
+       "heading": "How it's built",
+       "body": "Next.js, React and TypeScript with plain CSS, and GSAP for the scroll. Every price, hour and rule is written in one place, so it says the same thing on every page. The forms save to a Postgres database. I tested it at 13 screen sizes, from small phones to big monitors, and it's hosted on Vercel."
+      },
+      {
+       "heading": "After launch",
+       "body": "It went live on December 16, 2026, and I take care of it on a monthly plan. Since launch I've updated their Google listing, added answers to more questions and linked their new TikTok and X."
+      }
+     ],
+     "pair": {
+      "heading": "They can change it themselves",
+      "body": "The site came with its own editor, made just for the gym. They click on the page, type and publish.",
+      "link": "See the site editor"
+     }
+    },
+    "tefeditor": {
+     "meta": {
+      "title": "TEF Site Editor | Custom website editor | Gustavo Arriaga",
+      "description": "A custom editor for a Houston gym's website: click on the page to change it, update a price once for every page, preview it on a phone and publish."
+     },
+     "summary": [
+      "A gym changes all the time: new machines, merch, holiday hours. I wanted TEF Strength to be able to update their website without calling me, so I built them an editor for it.",
+      "They open the real page, click on a line and type. A price is changed once and updates everywhere it shows. Nothing goes live until it's published, and any change can be taken back."
+     ],
+     "linked": {
+      "heading": "One price, one place",
+      "body": "The day pass price shows on every page of the site. Here it's one box, with a list of every page it shows on. When they're done, one screen shows what's about to go live, the old words next to the new ones.",
+      "labels": [
+       "The gym's facts",
+       "Before it goes live"
+      ]
+     },
+     "sections": [
+      {
+       "heading": "What it had to do",
+       "body": "Be easy first. It also had to work on a phone, keep the design in one piece no matter what they type, and not hurt how the site shows up on Google."
+      },
+      {
+       "heading": "What's in it",
+       "body": "Everything on the site they'd want to change.",
+       "points": [
+        "Editing right on the page, with a phone preview",
+        "Every price, hour and rule in one list",
+        "Photos, videos, machines, merch, reviews and questions",
+        "Holiday hours and a notice bar they can schedule",
+        "Drafts, a Publish button and a history of every change",
+        "Reminders, and a login for each person with only what they need"
+       ]
+      },
+      {
+       "heading": "How I designed it",
+       "body": "It took eleven rounds of demos before I built the real one. What made it click was sorting everything in three: safe to change, comes to me first, and locked. Prices and regular hours come to me first because they have to match Google and the system the gym uses for memberships."
+      },
+      {
+       "heading": "How it's built",
+       "body": "It's part of the same Next.js app as the website, with Supabase for the database, the logins and the files. Every change is checked on the server and again in the database. I tested it on phone and desktop, in light and dark, and with a keyboard."
+      },
+      {
+       "heading": "Where it is now",
+       "body": "The gym has had it since December 2026, and they were already changing photos the day the site went live. It's built so more of the gym's day to day can move in later."
+      }
+     ],
+     "note": "Shot on a test copy, with made-up changes and example numbers.",
+     "pair": {
+      "heading": "The site it runs",
+      "body": "The public website has its own story: the machines, the day pass and how the design came together.",
+      "link": "See the TEF Strength site"
+     }
     }
    }
   },
@@ -766,6 +908,40 @@
      "Contactarlo es escribirle una carta",
      "Un botón para leerlo en inglés"
     ]
+   },
+   "tef": {
+    "pitch": "Un sitio para un gym de fisicoculturismo 24/7 en el sureste de Houston. Primero las máquinas.",
+    "description": "Trabajo de cliente: el sitio de un gym.",
+    "alts": [
+     "La portada: el gym, lo que acaba de llegar y el pase de un día de $15",
+     "Sigue bajando y las máquinas van cambiando una por una",
+     "Su lema, con fotos del gym adentro de las letras",
+     "El pase de un día parece boleto, con el precio ahí mismo",
+     "Las membresías, con lo que cuestan los primeros 12 meses",
+     "Todas las marcas que hay en el gym, en un solo lugar",
+     "Cada marca principal tiene su página, para que quien la busque encuentre el gym",
+     "Un día normal en el gym, con sus propias fotos",
+     "La recepción, los baños y el cuarto de cardio",
+     "Sus reseñas de Google, tal cual",
+     "La historia del gym, de un solo cuarto a la bodega",
+     "Todas las preguntas en un solo lugar, por tema"
+    ]
+   },
+   "tefeditor": {
+    "pitch": "Un editor que hice para que TEF Strength cambie su propio sitio. Le dan clic a la página y escriben.",
+    "description": "Trabajo de cliente: un editor de sitio a la medida.",
+    "alts": [
+     "Dale clic a la página y escribe. Te dice si el texto cabe",
+     "La primera pantalla: recordatorios, borradores y cómo va la semana",
+     "Míralo en un celular antes de publicarlo",
+     "Cambia un precio una vez y ve en qué páginas sale",
+     "Todo lo que está por publicarse, en una lista",
+     "Lo que falta y lo que ya salió. Nada se borra",
+     "Agrega una máquina o escoge la que acaba de llegar",
+     "Todas las fotos y videos del sitio, y dónde sale cada uno",
+     "El horario normal, los días festivos y cualquier día diferente",
+     "La mercancía, con un botón para mostrar u ocultar cada pieza"
+    ]
    }
   },
   "caseStudy": {
@@ -1020,6 +1196,114 @@
        "body": "Salió el 14 de noviembre de 2026 y yo lo cuido con un plan mensual. Desde entonces le agregué las reseñas en video de sus lectores, sus correcciones y el enlace para pedirlo en la editorial."
       }
      ]
+    },
+    "tef": {
+     "meta": {
+      "title": "TEF Strength | Sitio de gym | Gustavo Arriaga",
+      "description": "Sitio web para TEF Strength, un gym de fisicoculturismo 24/7 en el sureste de Houston: máquinas que cambian al bajar, pase de un día y una página por marca."
+     },
+     "summary": [
+      "TEF Strength es un gym familiar de fisicoculturismo en el sureste de Houston, abierto 24/7 para sus miembros, con máquinas que la mayoría de los gyms no tienen. En su sitio de antes costaba encontrar los precios y el botón para inscribirse no servía.",
+      "Querían las máquinas al frente, que fuera fácil probar el gym o inscribirse, y salir cuando alguien busca un gym cerca. Así que les diseñé y les programé un sitio nuevo, con un editor para que ellos mismos lo cambien."
+     ],
+     "linked": {
+      "heading": "Cada marca principal tiene su página",
+      "body": "La gente que entrena conoce estas marcas por nombre y las busca. Por eso la página de máquinas enseña todo lo que hay en el gym, y las cinco marcas principales tienen su propia página con las máquinas que tiene TEF y de dónde vienen.",
+      "labels": [
+       "Todas las marcas del gym",
+       "La página de Gymleco"
+      ]
+     },
+     "sections": [
+      {
+       "heading": "Lo que pidieron",
+       "body": "Algo oscuro, moderno y premium, con las máquinas como la razón para ir. También querían las reglas claras: el pase de un día no permite volver a entrar, cancelar el plan mensual no tiene cargo y cómo cancelar se encuentra fácil."
+      },
+      {
+       "heading": "Lo que tiene el sitio",
+       "body": "Todo lo que preguntarías antes de manejar hasta allá.",
+       "points": [
+        "Una portada donde las máquinas van cambiando una por una al bajar",
+        "Una página para cada una de las cinco marcas principales",
+        "El pase de un día, con los pasos para comprarlo y entrar",
+        "Las membresías lado a lado, con lo que cuestan los primeros 12 meses",
+        "El área de pesas, las instalaciones, los horarios, la historia del gym y la mercancía",
+        "Una página de empleos donde la gente puede aplicar",
+        "Mensajes y solicitudes que llegan al correo del gym"
+       ]
+      },
+      {
+       "heading": "Cómo lo diseñé",
+       "body": "Empecé con siete ideas que no se parecían en nada, hechas como páginas de verdad. Les mandé un link para que jugaran con las mejores y les gustaron más dos, así que el sitio final toma de las dos. Después lo fui trabajando sección por sección en el navegador."
+      },
+      {
+       "heading": "Cómo está hecho",
+       "body": "Next.js, React y TypeScript con CSS puro, y GSAP para el scroll. Cada precio, horario y regla está escrito en un solo lugar, así dice lo mismo en todas las páginas. Los formularios se guardan en una base de datos Postgres. Lo probé en 13 tamaños de pantalla, de celulares chicos a monitores grandes, y está en Vercel."
+      },
+      {
+       "heading": "Después del lanzamiento",
+       "body": "Salió el 16 de diciembre de 2026 y yo lo cuido con un plan mensual. Desde entonces actualicé su perfil de Google, agregué respuestas a más preguntas y puse los links a su TikTok y su X nuevos."
+      }
+     ],
+     "pair": {
+      "heading": "Ellos mismos lo pueden cambiar",
+      "body": "El sitio vino con su propio editor, hecho nomás para el gym. Le dan clic a la página, escriben y publican.",
+      "link": "Ve el editor del sitio"
+     }
+    },
+    "tefeditor": {
+     "meta": {
+      "title": "TEF Site Editor | Editor de sitio a la medida | Gustavo Arriaga",
+      "description": "Un editor a la medida para el sitio de un gym en Houston: clic en la página para cambiarla, un precio que se actualiza en todas y vista de celular."
+     },
+     "summary": [
+      "Un gym cambia a cada rato: máquinas nuevas, mercancía, horarios de días festivos. Quería que TEF Strength pudiera actualizar su página sin tener que llamarme, así que les hice un editor.",
+      "Abren la página real, le dan clic a una línea y escriben. Un precio se cambia una vez y se actualiza en todos lados. Nada sale hasta que se publica, y cualquier cambio se puede regresar."
+     ],
+     "linked": {
+      "heading": "Un precio, un solo lugar",
+      "body": "El precio del pase de un día sale en todas las páginas del sitio. Aquí es un solo cuadro, con la lista de las páginas donde sale. Cuando terminan, una pantalla les enseña lo que está por publicarse, lo de antes junto a lo nuevo.",
+      "labels": [
+       "Los datos del gym",
+       "Antes de publicar"
+      ]
+     },
+     "sections": [
+      {
+       "heading": "Lo que tenía que hacer",
+       "body": "Primero, ser fácil. También tenía que funcionar en el celular, cuidar el diseño sin importar lo que escriban y no afectar cómo sale el sitio en Google."
+      },
+      {
+       "heading": "Lo que tiene",
+       "body": "Todo lo que querrían cambiar del sitio.",
+       "points": [
+        "Editar directo en la página, con vista de celular",
+        "Cada precio, horario y regla en una sola lista",
+        "Fotos, videos, máquinas, mercancía, reseñas y preguntas",
+        "Horarios de días festivos y una barra de avisos que se puede programar",
+        "Borradores, un botón de Publicar y el historial de cada cambio",
+        "Recordatorios, y una cuenta por persona con solo lo que necesita"
+       ]
+      },
+      {
+       "heading": "Cómo lo diseñé",
+       "body": "Fueron once rondas de demos antes de programar el de verdad. Lo que lo hizo fácil fue separar todo en tres: lo que se puede cambiar sin problema, lo que pasa primero conmigo y lo que está bloqueado. Los precios y el horario normal pasan conmigo porque tienen que coincidir con Google y con el sistema de membresías del gym."
+      },
+      {
+       "heading": "Cómo está hecho",
+       "body": "Es parte de la misma app de Next.js que el sitio, con Supabase para la base de datos, las cuentas y los archivos. Cada cambio se revisa en el servidor y otra vez en la base de datos. Lo probé en celular y computadora, en claro y oscuro, y con puro teclado."
+      },
+      {
+       "heading": "Cómo va ahorita",
+       "body": "El gym lo tiene desde diciembre de 2026, y el día que salió el sitio ya andaban cambiando fotos. Está hecho para que después se le pueda sumar más de lo que hace el gym día a día."
+      }
+     ],
+     "note": "Las pantallas son de una copia de prueba, con cambios inventados y números de ejemplo.",
+     "pair": {
+      "heading": "El sitio que maneja",
+      "body": "El sitio público tiene su propia historia: las máquinas, el pase de un día y cómo salió el diseño.",
+      "link": "Ve el sitio de TEF Strength"
+     }
     }
    }
   },

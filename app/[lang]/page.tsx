@@ -22,9 +22,9 @@ export async function generateMetadata({ params }: P): Promise<Metadata> { const
 export default async function Home({ params }: P) {
   const { lang } = await params
   const t = getDict(lang)
-  // client work and my own software; examples (Fadeaway) and coursework stay on Work
+  // the three newest of client work and my own software; examples (Fadeaway), coursework and workOnly stay on Work
   const r = await googleRating()
-  const work = projects.filter(p => !p.example && !p.school).map(p => ({
+  const work = projects.filter(p => !p.example && !p.school && !p.workOnly).slice(0, 3).map(p => ({
     title: p.title, url: p.url, href: href(lang, '/work/' + p.slug), doc: p.doc,
     review: p.key === 'vazquez' ? <ReviewMini lang={lang} /> : undefined,
     text: t.legacy.projects[p.key].pitch, skills: p.cardSkills,

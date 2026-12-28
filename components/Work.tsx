@@ -68,7 +68,7 @@ export function FeaturedStack({ head, items, words }: { head?: React.ReactNode; 
 }
 
 /** a client site's signature moment: plays when it scrolls into view, pausable, stays a still with reduced motion */
-export function Clip({ src, poster, url, label, caption, words }: { src: string; poster: string; url: string; label: string; caption: string; words: { play: string; pause: string } }) {
+export function Clip({ src, poster, ratio, url, label, caption, words }: { src: string; poster: string; ratio: string; url: string; label: string; caption: string; words: { play: string; pause: string } }) {
   const video = useRef<HTMLVideoElement>(null), held = useRef(false)
   const [on, setOn] = useState(false)
   useEffect(() => {
@@ -82,7 +82,7 @@ export function Clip({ src, poster, url, label, caption, words }: { src: string;
     <figure className="clip" data-reveal>
       <div className="browser">
         <div className="chrome"><span className="lights"><i /><i /><i /></span><span className="url">{url}</span><button type="button" onClick={toggle}>{on ? words.pause : words.play}</button></div>
-        <video ref={video} src={src} poster={poster} muted loop playsInline preload="metadata" aria-label={label} onPlay={() => setOn(true)} onPause={() => setOn(false)} />
+        <video ref={video} style={{ aspectRatio: ratio }} src={src} poster={poster} muted loop playsInline preload="metadata" aria-label={label} onPlay={() => setOn(true)} onPause={() => setOn(false)} />
       </div>
       <figcaption>{caption}</figcaption>
     </figure>

@@ -12,11 +12,13 @@ import { crumbs, JsonLd, pageMeta } from '@/lib/seo'
 
 type P = { params: Promise<{ lang: Lang; slug: string }> }
 type Section = { heading: string; body: string; points?: string[] }
-type Item = { meta: { title: string; description: string }; summary: string[]; sections: Section[]; linked?: { heading: string; body: string; labels: string[] } }
-const LINKED: Record<string, number[]> = { clientportal: [35, 36], queuesmart: [8, 9], documents: [2, 4, 6], fadeaway: [0, 1], vazquez: [5, 6] }
+type Item = { meta: { title: string; description: string }; summary: string[]; sections: Section[]; linked?: { heading: string; body: string; labels: string[] }; note?: string; pair?: { heading: string; body: string; link: string } }
+const LINKED: Record<string, number[]> = { clientportal: [35, 36], queuesmart: [8, 9], documents: [2, 4, 6], fadeaway: [0, 1], vazquez: [5, 6], tef: [5, 6], tefeditor: [3, 4] }
 // the portal leads with its best five: admin dashboard, client dashboard, proposal editor, client progress, sites
 const FIRST: Record<string, number[]> = { clientportal: [0, 29, 14, 30, 24] }
 const PULL: Record<string, Record<Lang, [string, string]>> = {
+  tef: { en: ['Quality ', 'over quantity.'], es: ['Quality ', 'over quantity.'] }, // their slogan, English only like their site
+  tefeditor: { en: ['Change it once, ', 'it changes everywhere it shows.'], es: ['Cámbialo una vez ', 'y cambia en todos lados.'] },
   vazquez: { en: ['Read it in silence, ', 'or hear it in his voice.'], es: ['Léelo en silencio ', 'o escúchalo en su voz.'] },
   clientportal: { en: ["Type a price, a date or the client's details once, and it fills in ", 'everywhere.'], es: ['Escribe un precio, una fecha o los datos del cliente una vez, y se llena en ', 'todos lados.'] },
   documents: { en: ['Fill the brackets. ', 'Skip the paperwork.'], es: ['Llena los corchetes. ', 'Olvídate del papeleo.'] },
@@ -47,8 +49,9 @@ export default async function Case({ params }: P) {
   const linked = LINKED[p.key].map(i => p.shots[i])
   const roleText = p.key === 'queuesmart' ? (lang === 'es' ? 'El lado de administración, en un equipo de cuatro' : 'The admin side, in a team of four') : (lang === 'es' ? 'Diseño y código, yo solo' : 'Design and code, solo')
   const langs = { clientportal: lang === 'es' ? 'Inglés y español' : 'English and Spanish', vazquez: lang === 'es' ? 'Español e inglés' : 'Spanish and English' }[p.key as string]
-  const typeText = { clientportal: lang === 'es' ? 'Mi propio software, de uso diario' : 'My own software, used every day', documents: lang === 'es' ? 'Documentos para mi negocio' : 'Documents for my business', queuesmart: lang === 'es' ? 'Proyecto de curso, UH' : 'Coursework, UH', fadeaway: lang === 'es' ? 'Ejemplo del paquete Starter' : 'Example site, Starter package', vazquez: lang === 'es' ? 'Trabajo de cliente, sitio de autor' : 'Client work, author website' }[p.key]
+  const typeText = { clientportal: lang === 'es' ? 'Mi propio software, de uso diario' : 'My own software, used every day', documents: lang === 'es' ? 'Documentos para mi negocio' : 'Documents for my business', queuesmart: lang === 'es' ? 'Proyecto de curso, UH' : 'Coursework, UH', fadeaway: lang === 'es' ? 'Ejemplo del paquete Starter' : 'Example site, Starter package', vazquez: lang === 'es' ? 'Trabajo de cliente, sitio de autor' : 'Client work, author website', tef: lang === 'es' ? 'Trabajo de cliente, sitio de gym' : 'Client work, gym website', tefeditor: lang === 'es' ? 'Trabajo de cliente, editor a la medida' : 'Client work, custom editor' }[p.key]
   const [first, ...rest] = it.sections
+  const clipCap = p.key === 'tef' ? (lang === 'es' ? 'Las máquinas cambian mientras bajas' : 'The machines change as you scroll') : (lang === 'es' ? 'Lo primero que ve un visitante' : 'The first thing a visitor sees')
   return (
     <>
       <div className="readbar" aria-hidden="true" />
@@ -78,12 +81,13 @@ export default async function Case({ params }: P) {
           <div>
             <Gallery vt={'shot-' + p.slug} shots={order.map(i => ({ ...p.shots[i], alt: alts[i] ?? p.title }))} url={p.url} doc={p.doc} title={p.title} w={{ more: c.more, shot: c.shot, close: c.close, screens: c.screens, groups: c.groups, phone: c.phone, prev: c.prev, next: c.next, expand: c.expand, all: c.viewAll, one: c.oneByOne, desk: c.desk, phoneTab: c.phoneTab }} />
             {p.key === 'clientportal' && <p className="note">{t.legacy.caseStudy.galleryNote}</p>}
+            {it.note && <p className="note">{it.note}</p>}
           </div>
         </div>
       </section>
 
       <section className="wrap sec" style={{ paddingTop: 0 }}>
-        {p.clip && <Clip src={p.clip} poster={p.shots[lead[p.key]].src} url={p.url} label={alts[lead[p.key]]} caption={lang === 'es' ? 'Lo primero que ve un visitante' : 'The first thing a visitor sees'} words={lang === 'es' ? { play: 'Reproducir', pause: 'Pausar' } : { play: 'Play', pause: 'Pause' }} />}
+        {p.clip && <Clip src={p.clip} poster={p.shots[lead[p.key]].src} url={p.url} label={alts[lead[p.key]]} ratio={`${p.shots[0].w} / ${p.shots[0].h}`} caption={clipCap} words={lang === 'es' ? { play: 'Reproducir', pause: 'Pausar' } : { play: 'Play', pause: 'Pause' }} />}
         {p.key === 'vazquez' && <ReviewCard lang={lang} reveal cls="rv-narrow" />}
         {it.summary[1] && <div className="chap" data-reveal><h2>{lang === 'es' ? 'En resumen' : 'The short version'}</h2><div><p>{it.summary[1]}</p></div></div>}
         <div className="chap" data-reveal><h2>{first.heading}</h2><div><p>{first.body}</p>{first.points && <ul className="chk">{first.points.map(x => <li key={x}>{x}</li>)}</ul>}</div></div>
@@ -104,6 +108,9 @@ export default async function Case({ params }: P) {
         {rest.map(s => (
           <div className="chap" key={s.heading} data-reveal><h2>{s.heading}</h2><div><p>{s.body}</p>{s.points && <ul className="chk">{s.points.map(x => <li key={x}>{x}</li>)}</ul>}</div></div>
         ))}
+        {p.pair && it.pair && (
+          <div className="chap" data-reveal><h2>{it.pair.heading}</h2><div><p>{it.pair.body}</p><p><Link className="lnk" href={href(lang, '/work/' + p.pair)}>{it.pair.link}</Link></p></div></div>
+        )}
         {p.repo && <p className="note"><a className="lnk" href={p.repo} target="_blank" rel="noopener noreferrer">GitHub</a></p>}
         <div className="acts end" data-reveal><span className="lede" style={{ margin: 0 }}>{c.cta}</span><Link className="btn" href={href(lang, '/contact')}>{c.ctaBtn}</Link></div>
         <nav className="pn" data-reveal aria-label={c.all}>

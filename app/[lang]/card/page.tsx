@@ -21,9 +21,9 @@ export default async function Card({ params }: P) {
   const t = getDict(lang), c = t.contactCard, es = lang === 'es', r = await googleRating()
   // the four projects in the swipe, each with a few words on what it is
   const what = es
-    ? ['Sitio de barbería (ejemplo)', 'Sitio de autor, mi primer cliente', 'Propuestas, facturas y avances', 'Los documentos que envío a clientes']
-    : ['Barbershop website (example)', 'Author website, my first client', 'Proposals, invoices and progress', 'The documents I send clients']
-  const work = ['fadeaway', 'vazquez', 'client-portal', 'bracketed'].map((slug, k) => {
+    ? ['Sitio de barbería (ejemplo)', 'Sitio de un gym de fisicoculturismo', 'Sitio de autor, mi primer cliente', 'Propuestas, facturas y avances']
+    : ['Barbershop website (example)', 'Bodybuilding gym website', 'Author website, my first client', 'Proposals, invoices and progress']
+  const work = ['fadeaway', 'tef-strength', 'vazquez', 'client-portal'].map((slug, k) => {
     const p = projects.find(x => x.slug === slug)!
     return { title: p.title, what: what[k], src: p.card ?? p.shots[lead[p.key]].src, href: href(lang, '/work/' + slug) }
   })

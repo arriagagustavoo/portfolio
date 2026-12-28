@@ -701,6 +701,8 @@ body{font-size:clamp(1rem,.96rem + .2vw,1.0625rem)}
 .qz-btns{align-items:flex-start}
 .foot-top{gap:1.75rem clamp(1.75rem,4vw,3rem)}.fbrand{flex:1 1 18rem}.fcols{flex:2.4 1 27rem;display:flex;flex-wrap:wrap;gap:1.75rem}.fcol{flex:1 1 calc((22rem - 100%) * 999)}.fcol:last-child{flex-grow:1.6}
 .pn{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(.75rem,3vw,1.25rem)}
+/* phones: long names ran into "All work", so it gets its own row */
+@media (max-width:30rem){.pn{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.pn-all{grid-column:1/-1;grid-row:2;justify-self:center;padding:.75rem}}
 .photo-pk{width:100%}
 
 
