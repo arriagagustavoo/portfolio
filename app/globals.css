@@ -328,6 +328,12 @@ a.sch{transition:background .15s ease}
 .pdet p{margin:0 0 0.875rem;color:var(--fg-2)}
 .pdet .chips{margin-bottom:1.125rem}
 .pdet .lnk + .lnk{margin-left:1.25rem}
+.pdet .btn .chv{width:1rem;height:1rem;transition:translate .25s var(--ease-out)}
+/* the front project's row: a small arrow tile says a second tap opens it. Taller than the text, so it's pulled in to keep every row the same height */
+.plist-go{margin:-.375rem -.25rem -.375rem auto;align-self:center;flex:none;display:grid;place-items:center;width:2rem;height:2rem;background:color-mix(in srgb,var(--green) 24%,transparent);color:var(--green-text);transition:background .2s ease,color .2s ease}
+.plist-go .chv{width:1rem;height:1rem}.plist button:has(.plist-go)::after{display:none}
+@media (hover:hover) and (pointer:fine){.plist button:hover .plist-go{background:var(--green);color:#fff}}
+@media (hover:hover) and (pointer:fine){.pdet .btn:hover .chv{translate:.25rem 0}}
 .deck{position:relative;display:grid;grid-template-columns:minmax(0,1fr);padding:11% 7% 0 0}
 .win{grid-area:1/1;transform-origin:100% 0;transition:transform .6s var(--ease-io),filter .6s ease}
 .win[data-p="0"]{z-index:3}

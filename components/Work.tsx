@@ -1,6 +1,7 @@
 'use client'
 import Link from 'next/link'
 import Image from 'next/image'
+import { useRouter } from 'next/navigation'
 import { useEffect, useImperativeHandle, useRef, useState, ViewTransition } from 'react'
 import { Chevron, Chips } from './bits'
 
@@ -12,7 +13,7 @@ export function FeaturedStack({ head, items, words }: { head?: React.ReactNode; 
   const [order, setOrder] = useState(items.map((_, k) => k))
   const [shot, setShot] = useState(items.map(() => 0))
   const wins = useRef<(HTMLDivElement | null)[]>([])
-  const front = order[0]
+  const front = order[0], router = useRouter()
   const toFront = (k: number) => {
     if (k === front) return
     setOrder([k, ...order.filter(x => x !== k)]); setTimeout(() => flash(wins.current[k]), 380)
@@ -27,14 +28,15 @@ export function FeaturedStack({ head, items, words }: { head?: React.ReactNode; 
       <div>
         {head}
         <div className="plist" role="group" aria-labelledby="featured">
-          {items.map((p, k) => <button key={p.title} type="button" aria-pressed={k === front} onClick={() => toFront(k)}>{p.title}</button>)}
+          {/* one tap brings a project to the front, a second tap on it opens its case study (Gus, Dec 28) */}
+          {items.map((p, k) => <button key={p.title} type="button" aria-pressed={k === front} onClick={() => (k === front ? router.push(p.href, { transitionTypes: ['nav-forward'] }) : toFront(k))}>{p.title}{k === front && <span className="plist-go"><span className="vh">{words.open}</span><Chevron className="chv" /></span>}</button>)}
         </div>
         <Link className="pall" href={words.seeAllHref}>{words.seeAll}<Chevron className="chv" /></Link>
         <div className="pdet" aria-live="polite">
           <p>{cur.text}</p>
           {cur.review}
           <Chips names={cur.skills} />
-          <Link className="lnk" href={cur.href} transitionTypes={['nav-forward']}>{words.read}</Link>
+          <Link className="btn" href={cur.href} transitionTypes={['nav-forward']}>{words.read}<Chevron className="chv" /></Link>
         </div>
       </div>
       <div>
