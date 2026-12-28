@@ -12,7 +12,7 @@ import { crumbs, JsonLd, pageMeta } from '@/lib/seo'
 
 type P = { params: Promise<{ lang: Lang; slug: string }> }
 type Section = { heading: string; body: string; points?: string[] }
-type Item = { meta: { title: string; description: string }; summary: string[]; sections: Section[]; linked?: { heading: string; body: string; labels: string[] }; note?: string; pair?: { heading: string; body: string; link: string } }
+type Item = { meta: { title: string; description: string }; summary: string[]; sections: Section[]; linked?: { heading: string; body: string; labels: string[] }; note?: string; includes?: { label: string; before: string; link: string; after: string }; feature?: { heading: string; body: string; link: string; label: string; alt: string }; pair?: { heading: string; body: string; link: string } }
 const LINKED: Record<string, number[]> = { clientportal: [35, 36], queuesmart: [8, 9], documents: [2, 4, 6], fadeaway: [0, 1], vazquez: [5, 6], tef: [5, 6], tefeditor: [3, 4] }
 // the portal leads with its best five: admin dashboard, client dashboard, proposal editor, client progress, sites
 const FIRST: Record<string, number[]> = { clientportal: [0, 29, 14, 30, 24] }
@@ -51,6 +51,7 @@ export default async function Case({ params }: P) {
   const langs = { clientportal: lang === 'es' ? 'Inglés y español' : 'English and Spanish', vazquez: lang === 'es' ? 'Español e inglés' : 'Spanish and English' }[p.key as string]
   const typeText = { clientportal: lang === 'es' ? 'Mi propio software, de uso diario' : 'My own software, used every day', documents: lang === 'es' ? 'Documentos para mi negocio' : 'Documents for my business', queuesmart: lang === 'es' ? 'Proyecto de curso, UH' : 'Coursework, UH', fadeaway: lang === 'es' ? 'Ejemplo del paquete Starter' : 'Example site, Starter package', vazquez: lang === 'es' ? 'Trabajo de cliente, sitio de autor' : 'Client work, author website', tef: lang === 'es' ? 'Trabajo de cliente, sitio de gym' : 'Client work, gym website', tefeditor: lang === 'es' ? 'Trabajo de cliente, editor a la medida' : 'Client work, custom editor' }[p.key]
   const [first, ...rest] = it.sections
+  const other = projects.find(x => x.slug === p.pair)
   const clipCap = p.key === 'tef' ? (lang === 'es' ? 'Las máquinas cambian mientras bajas' : 'The machines change as you scroll') : (lang === 'es' ? 'Lo primero que ve un visitante' : 'The first thing a visitor sees')
   return (
     <>
@@ -67,6 +68,7 @@ export default async function Case({ params }: P) {
               {/* Role only where it isn't "design and code, solo" (Gus, Dec 14) */}
               {p.school && <div><dt>{c.role}</dt><dd>{roleText}</dd></div>}
               <div><dt>{c.type}</dt><dd>{typeText}</dd></div>
+              {it.includes && p.pair && <div><dt>{it.includes.label}</dt><dd>{it.includes.before}<Link className="lnk" href={href(lang, '/work/' + p.pair)}>{it.includes.link}</Link>{it.includes.after}</dd></div>}
               {langs && <div><dt>{c.languages}</dt><dd>{langs}</dd></div>}
             </dl>
             <Chips names={p.skills} />
@@ -90,6 +92,18 @@ export default async function Case({ params }: P) {
         {p.clip && <Clip src={p.clip} poster={p.shots[lead[p.key]].src} url={p.url} label={alts[lead[p.key]]} ratio={`${p.shots[0].w} / ${p.shots[0].h}`} caption={clipCap} words={lang === 'es' ? { play: 'Reproducir', pause: 'Pausar' } : { play: 'Play', pause: 'Pause' }} />}
         {p.key === 'vazquez' && <ReviewCard lang={lang} reveal cls="rv-narrow" />}
         {it.summary[1] && <div className="chap" data-reveal><h2>{lang === 'es' ? 'En resumen' : 'The short version'}</h2><div><p>{it.summary[1]}</p></div></div>}
+        {/* the other half of the job, high on the page: TEF's editor is the part Gus is proudest of */}
+        {it.feature && other && (
+          <>
+            <div className="chap" data-reveal style={{ boxShadow: 'none', borderBottom: 0, paddingBottom: '1rem' }}><h2>{it.feature.heading}</h2><div><p>{it.feature.body}</p><p><Link className="lnk" href={href(lang, '/work/' + other.slug)}>{it.feature.link}</Link></p></div></div>
+            <figure className="clip" data-reveal>
+              <Link className="browser" href={href(lang, '/work/' + other.slug)} style={{ textDecoration: 'none' }}>
+                <div className="chrome"><span className="lights"><i /><i /><i /></span><span className="url">{it.feature.label}</span></div>
+                <Image src={other.card ?? other.shots[0].src} alt={it.feature.alt} width={2160} height={1047} sizes="(max-width: 64rem) 92vw, 64rem" style={{ display: 'block', width: '100%', height: 'auto' }} />
+              </Link>
+            </figure>
+          </>
+        )}
         <div className="chap" data-reveal><h2>{first.heading}</h2><div><p>{first.body}</p>{first.points && <ul className="chk">{first.points.map(x => <li key={x}>{x}</li>)}</ul>}</div></div>
         {it.linked && (
           <>

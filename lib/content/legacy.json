@@ -532,6 +532,17 @@
        ]
       },
       {
+       "heading": "Getting found on Google",
+       "body": "A new site doesn't show up by itself, so I set up what's around it too.",
+       "points": [
+        "Their Google listing, with the right hours, photos, services and a link to the day pass",
+        "Google Search Console and Bing, so search engines know every page is there",
+        "Page titles written the way people search, like a brand name or \"24-hour gym\"",
+        "Clear answers that Google and AI assistants can read",
+        "New TikTok and X profiles, with the same name and logo"
+       ]
+      },
+      {
        "heading": "How I designed it",
        "body": "I started with seven directions that looked nothing alike, built as real pages. They got a link to play with the strongest ones and liked two the most, so the final site takes from both. Then I went through it section by section in the browser."
       },
@@ -541,13 +552,26 @@
       },
       {
        "heading": "After launch",
-       "body": "It went live on December 16, 2026, and I take care of it on a monthly plan. Since launch I've updated their Google listing, added answers to more questions and linked their new TikTok and X."
+       "body": "It went live on December 16, 2026, and I take care of it on a monthly plan. Since launch I've added answers to more questions, linked their new profiles and kept working on how they show up in search."
       }
      ],
      "pair": {
-      "heading": "They can change it themselves",
-      "body": "The site came with its own editor, made just for the gym. They click on the page, type and publish.",
+      "heading": "The editor has its own page",
+      "body": "How it works, the eleven rounds of demos behind it and every screen.",
       "link": "See the site editor"
+     },
+     "includes": {
+      "label": "Includes",
+      "before": "Website, ",
+      "link": "site editor",
+      "after": ", Google setup"
+     },
+     "feature": {
+      "heading": "They run it themselves",
+      "body": "This is the part I'm proudest of. The gym has its own site editor, made just for them. They click on the real page, type and publish. A price gets changed once and updates on every page, and it tells them if the words fit before anything goes live.",
+      "link": "See how the site editor works",
+      "label": "TEF Site Editor",
+      "alt": "The site editor: changing the headline right on the day pass page"
      }
     },
     "tefeditor": {
@@ -1233,6 +1257,17 @@
        ]
       },
       {
+       "heading": "Que los encuentren en Google",
+       "body": "Un sitio nuevo no sale solo en Google, así que también configuré lo que va alrededor.",
+       "points": [
+        "Su perfil de Google, con el horario correcto, fotos, servicios y un link al pase de un día",
+        "Google Search Console y Bing, para que los buscadores sepan que existe cada página",
+        "Títulos escritos como la gente busca, por ejemplo una marca o \"gym 24 horas\"",
+        "Respuestas claras que Google y los asistentes de IA pueden leer",
+        "Perfiles nuevos de TikTok y X, con el mismo nombre y logo"
+       ]
+      },
+      {
        "heading": "Cómo lo diseñé",
        "body": "Empecé con siete ideas que no se parecían en nada, hechas como páginas de verdad. Les mandé un link para que jugaran con las mejores y les gustaron más dos, así que el sitio final toma de las dos. Después lo fui trabajando sección por sección en el navegador."
       },
@@ -1242,13 +1277,26 @@
       },
       {
        "heading": "Después del lanzamiento",
-       "body": "Salió el 16 de diciembre de 2026 y yo lo cuido con un plan mensual. Desde entonces actualicé su perfil de Google, agregué respuestas a más preguntas y puse los links a su TikTok y su X nuevos."
+       "body": "Salió el 16 de diciembre de 2026 y yo lo cuido con un plan mensual. Desde entonces agregué respuestas a más preguntas, puse los links a sus perfiles nuevos y sigo trabajando en cómo salen en las búsquedas."
       }
      ],
      "pair": {
-      "heading": "Ellos mismos lo pueden cambiar",
-      "body": "El sitio vino con su propio editor, hecho nomás para el gym. Le dan clic a la página, escriben y publican.",
+      "heading": "El editor tiene su propia página",
+      "body": "Cómo funciona, las once rondas de demos que hubo antes y todas las pantallas.",
       "link": "Ve el editor del sitio"
+     },
+     "includes": {
+      "label": "Incluye",
+      "before": "Sitio web, ",
+      "link": "editor del sitio",
+      "after": ", configuración en Google"
+     },
+     "feature": {
+      "heading": "Ellos mismos lo manejan",
+      "body": "Esta es la parte que más orgullo me da. El gym tiene su propio editor, hecho nomás para ellos. Le dan clic a la página real, escriben y publican. Un precio se cambia una vez y se actualiza en todas las páginas, y les dice si el texto cabe antes de publicar.",
+      "link": "Ve cómo funciona el editor",
+      "label": "TEF Site Editor",
+      "alt": "El editor del sitio: cambiando el título directo en la página del pase de un día"
      }
     },
     "tefeditor": {
